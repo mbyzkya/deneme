@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lathe Lab — 3D Mockup Studio</title>
+<meta name="description" content="Design mugs, cups and cans in a live 3D studio. Upload art, add text, rotate, snapshot and record video.">
+<link rel="stylesheet" href="styles.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./"><span class="logo"></span><b>Lathe</b>Lab</a>
+  <nav class="tabs" id="cats">
+    <button class="on" data-cat="drink" data-i18n="catDrink">Mugs &amp; Cups</button>
+    <button data-cat="can" data-i18n="catCan">Cans</button>
+    <button data-cat="all" data-i18n="catAll">All models</button>
+  </nav>
+  <select id="lang" aria-label="Language">
+    <option value="en">English</option><option value="tr">Türkçe</option>
+    <option value="de">Deutsch</option><option value="es">Español</option>
+  </select>
+</header>
+
+<main class="studio">
+  <aside class="rail" id="models" aria-label="Models"></aside>
+
+  <section class="stage">
+    <div class="viewport" id="viewport">
+      <div class="hud"><span id="modelName"></span><small id="modelVol"></small></div>
+      <div class="angles" id="angles">
+        <button data-a="0" data-i18n="aFront">Front</button>
+        <button data-a="90" data-i18n="aRight">Right</button>
+        <button data-a="180" data-i18n="aBack">Back</button>
+        <button data-a="270" data-i18n="aLeft">Left</button>
+        <button data-a="top" data-i18n="aTop">Top</button>
+        <button data-a="custom" data-i18n="aCustom">Custom…</button>
+      </div>
+    </div>
+    <div class="layout-wrap">
+      <div class="layout-bar">
+        <h3 data-i18n="layout">Print layout</h3>
+        <span class="mm" id="layoutMM"></span>
+        <label class="file"><input type="file" id="imgFile" accept="image/png,image/jpeg"><span data-i18n="addImage">+ Image</span></label>
+        <button id="addText" data-i18n="addText">+ Text</button>
+        <button id="dlLayout" data-i18n="dlLayout">Download layout</button>
+      </div>
+      <div class="canvas-box" id="dropzone">
+        <canvas id="layout"></canvas>
+        <div class="drop" id="dropHint" data-i18n="drop">Drop an image here (JPG / PNG, max 10 MB)</div>
+      </div>
+    </div>
+  </section>
+
+  <aside class="panel">
+    <details open>
+      <summary data-i18n="colors">Colors</summary>
+      <div class="colors">
+        <label><input type="color" id="cRim" value="#ffffff"><span data-i18n="rim">Rim</span></label>
+        <label><input type="color" id="cInner" value="#ffffff"><span data-i18n="inner">Inner</span></label>
+        <label><input type="color" id="cHandle" value="#ffffff"><span data-i18n="handle">Handle</span></label>
+        <label><input type="color" id="cBody" value="#ffffff"><span data-i18n="body">Print base</span></label>
+        <label><input type="color" id="cBg" value="#12141c"><span data-i18n="bg">Scene</span></label>
+      </div>
+      <div class="swatches" id="swatches"></div>
+    </details>
+
+    <details open>
+      <summary data-i18n="motion">Motion</summary>
+      <div class="row"><button id="btnAnim" class="on" data-i18n="animate">Animate</button><button id="btnRev" data-i18n="reverse">Reverse</button></div>
+      <label class="range"><span data-i18n="speed">Speed</span><input type="range" id="speed" min="0.2" max="3" step="0.1" value="1"></label>
+      <label class="check"><input type="checkbox" id="grid"> <span data-i18n="grid">Grid</span></label>
+    </details>
+
+    <details open id="objBox">
+      <summary data-i18n="selected">Selected object</summary>
+      <p class="hint" id="noSel" data-i18n="noSel">Click an item in the layout.</p>
+      <div id="selTools" hidden>
+        <label class="range"><span data-i18n="opacity">Opacity</span><input type="range" id="opacity" min="0.1" max="1" step="0.05" value="1"></label>
+        <label class="range"><span data-i18n="scale">Scale</span><input type="range" id="scale" min="0.1" max="4" step="0.05" value="1"></label>
+        <label class="range"><span data-i18n="rotate">Rotate</span><input type="range" id="rot" min="-180" max="180" step="1" value="0"></label>
+        <div id="textTools">
+          <input type="text" id="txtValue" placeholder="Text">
+          <div class="row"><select id="font"></select><input type="color" id="txtColor" value="#111111"></div>
+        </div>
+        <div class="row"><button id="toFront" data-i18n="front">Bring front</button><button id="del" class="danger" data-i18n="del">Delete</button></div>
+      </div>
+    </details>
+
+    <div class="actions">
+      <button id="snap" class="primary" data-i18n="snap">Snapshot PNG</button>
+      <button id="rec" data-i18n="rec">Record video</button>
+      <button id="share" data-i18n="share">Share design</button>
+    </div>
+    <p class="toast" id="toast" role="status"></p>
+  </aside>
+</main>
+
+<footer>
+  <span>© 2026 Lathe Lab — <span data-i18n="tag">3D mockup studio for mugs, cups and cans</span></span>
+  <span><a href="#terms" data-i18n="terms">Terms</a> · <a href="#privacy" data-i18n="privacy">Privacy</a></span>
+</footer>
+
+<section class="legal" id="terms"><h2>Terms of use</h2><p>Lathe Lab runs entirely in your browser. Images you add are never uploaded; they stay on your device. You are responsible for having the rights to any artwork you use. The tool is provided as is, without warranty.</p><a href="#">Close</a></section>
+<section class="legal" id="privacy"><h2>Privacy</h2><p>We do not collect, store or transmit your designs or uploaded files. Share links only contain model and color settings, never your images.</p><a href="#">Close</a></section>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
