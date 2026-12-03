@@ -1,6 +1,5 @@
 {
  "audio": "audio/b1.mp3",
- "narrator": "anlatici",
  "header": {
   "badge": "BÖLÜM 1",
   "title": "Bir Gencin İş Arama Mücadelesi",
@@ -33,45 +32,46 @@
  "scenes": [
   {
    "from": 0,
-   "bg": "dark",
+   "bg": "workspace",
+   "tod": "night",
+   "fg": "desk",
+   "typing": true,
+   "screenGlow": "#8fb8ff",
    "cam": {
     "z0": 1,
-    "z1": 1.05
-   },
-   "chars": [],
-   "props": [
-    {
-     "type": "info",
-     "x": 540,
-     "y": 820,
-     "w": 380,
-     "h": 120,
-     "label": "ÜNİVERSİTE",
-     "text": "4 YIL",
-     "c": "#ffd400",
-     "size": 100,
-     "t0": 0.3
-    }
-   ]
-  },
-  {
-   "from": 1,
-   "bg": "desk",
-   "mood": [
-    "#000",
-    0.25
-   ],
-   "cam": {
-    "z0": 1.04,
-    "z1": 1
+    "z1": 1.08
    },
    "chars": [
     {
      "id": "ege",
      "x": 540,
-     "y": 880,
-     "s": 1.9,
+     "y": 1010,
+     "s": 1.25,
      "emo": "tired",
+     "glow": "#8fb8ff",
+     "eyebags": true
+    }
+   ]
+  },
+  {
+   "from": 1,
+   "bg": "workspace",
+   "tod": "night",
+   "fg": "desk",
+   "cam": {
+    "z0": 1.45,
+    "z1": 1.55,
+    "y0": -180,
+    "y1": -185
+   },
+   "chars": [
+    {
+     "id": "ege",
+     "x": 540,
+     "y": 1010,
+     "s": 1.25,
+     "emo": "tired",
+     "glow": "#8fb8ff",
      "eyebags": true
     }
    ],
@@ -80,15 +80,13 @@
      "type": "pill",
      "t0": 0.1,
      "t1": 0.82,
-     "b": "DERSLER",
-     "front": true
+     "b": "DERSLER"
     },
     {
      "type": "pill",
      "t0": 0.82,
      "t1": 1.6,
      "b": "SINAVLAR",
-     "front": true,
      "c": "#ff3b4e"
     },
     {
@@ -96,7 +94,6 @@
      "t0": 1.6,
      "t1": 2.4,
      "b": "PROJELER",
-     "front": true,
      "c": "#3bceac"
     }
    ]
@@ -104,22 +101,23 @@
   {
    "from": 1,
    "word": "uykusuz",
-   "bg": "dark2",
-   "mood": [
-    "#000",
-    0.2
-   ],
+   "bg": "workspace",
+   "tod": "night",
+   "fg": "desk",
    "cam": {
-    "z0": 1.15,
-    "z1": 1.25
+    "z0": 1.55,
+    "z1": 1.65,
+    "y0": -190,
+    "y1": -195
    },
    "chars": [
     {
      "id": "ege",
      "x": 540,
-     "y": 900,
-     "s": 1.9,
+     "y": 1010,
+     "s": 1.25,
      "emo": "tired",
+     "glow": "#8fb8ff",
      "eyebags": true,
      "look": -5
     }
@@ -130,35 +128,36 @@
      "t0": 0.05,
      "t1": 9,
      "b": "UYKUSUZ GECELER",
-     "front": true,
      "c": "#a259ff"
     }
    ]
   },
   {
    "from": 2,
-   "bg": "office",
-   "mood": [
-    "#10182a",
-    0.35
-   ],
+   "bg": "workspace",
+   "tod": "day",
+   "fg": "desk",
+   "screenGlow": "#ffffff",
    "cam": {
     "z0": 1,
-    "z1": 1.07
+    "z1": 1.1,
+    "x0": 0,
+    "x1": -30
    },
    "chars": [
     {
-     "id": "anlatici",
+     "id": "ege",
      "x": 540,
-     "y": 900,
-     "s": 1.9,
-     "emo": "hope"
+     "y": 1010,
+     "s": 1.25,
+     "emo": "hope",
+     "look": -8
     }
    ]
   },
   {
    "from": 3,
-   "bg": "room",
+   "bg": "stage",
    "cam": {
     "z0": 1.05,
     "z1": 1
@@ -167,19 +166,25 @@
     {
      "id": "ege",
      "x": 540,
-     "y": 780,
-     "s": 1.8,
-     "emo": "happy"
+     "y": 860,
+     "s": 1.7,
+     "emo": "happy",
+     "cap": true
     }
    ],
    "props": [
     {
+     "type": "confetti",
+     "t0": 0.1,
+     "front": true
+    },
+    {
      "type": "diploma",
      "x": 800,
-     "y": 1300,
-     "s": 0.6,
+     "y": 1290,
+     "s": 0.62,
      "r": 8,
-     "t0": 0.4,
+     "t0": 0.3,
      "front": true
     },
     {
@@ -196,21 +201,18 @@
   },
   {
    "from": 4,
-   "bg": "outside",
-   "mood": [
-    "#10182a",
-    0.2
-   ],
+   "bg": "street",
+   "tod": "day",
    "cam": {
     "z0": 1,
-    "z1": 1.07
+    "z1": 1.08
    },
    "chars": [
     {
      "id": "ege",
      "x": 540,
      "y": 900,
-     "s": 1.9,
+     "s": 1.7,
      "emo": "hope",
      "lookY": -5
     }
@@ -219,17 +221,21 @@
   {
    "from": 4,
    "word": "sevdiği",
-   "bg": "desk",
+   "bg": "workspace",
+   "tod": "day",
+   "fg": "desk",
+   "typing": true,
+   "screenGlow": "#ffffff",
    "cam": {
-    "z0": 1.06,
-    "z1": 1
+    "z0": 1.0,
+    "z1": 1.07
    },
    "chars": [
     {
      "id": "ege",
      "x": 540,
-     "y": 900,
-     "s": 1.9,
+     "y": 1010,
+     "s": 1.25,
      "emo": "happy",
      "look": 6
     }
@@ -240,7 +246,6 @@
      "t0": 0.1,
      "t1": 9,
      "b": "SEVDİĞİ İŞ",
-     "front": true,
      "c": "#3bceac"
     }
    ]
@@ -248,44 +253,49 @@
   {
    "from": 4,
    "word": "hayallerini",
-   "bg": "morning",
-   "mood": [
-    "#301020",
-    0.2
-   ],
+   "bg": "street",
+   "tod": "dusk",
    "cam": {
-    "z0": 1,
-    "z1": 1.1
+    "z0": 1.05,
+    "z1": 1.15
    },
    "chars": [
     {
      "id": "ege",
      "x": 540,
      "y": 900,
-     "s": 1.9,
+     "s": 1.8,
      "emo": "hope",
-     "lookY": -6
+     "lookY": -7
+    }
+   ],
+   "props": [
+    {
+     "type": "sparkle",
+     "n": 22,
+     "front": true
     }
    ]
   },
   {
    "from": 5,
-   "bg": "dark2",
-   "mood": [
-    "#000",
-    0.3
-   ],
+   "bg": "workspace",
+   "tod": "night",
+   "fg": "desk",
    "cam": {
-    "z0": 1.08,
-    "z1": 1
+    "z0": 1.4,
+    "z1": 1.32,
+    "y0": -160,
+    "y1": -130
    },
    "chars": [
     {
      "id": "ege",
      "x": 540,
-     "y": 900,
-     "s": 1.9,
+     "y": 1010,
+     "s": 1.25,
      "emo": "thinking",
+     "glow": "#8fb8ff",
      "eyebags": true,
      "look": -8
     }
@@ -293,21 +303,22 @@
   },
   {
    "from": 6,
-   "bg": "room",
-   "mood": [
-    "#000",
-    0.1
-   ],
+   "bg": "workspace",
+   "tod": "day",
+   "fg": "desk",
+   "screenGlow": "#ffffff",
    "cam": {
-    "z0": 1,
-    "z1": 1.05
+    "z0": 1.35,
+    "z1": 1.28,
+    "y0": -140,
+    "y1": -110
    },
    "chars": [
     {
      "id": "ege",
      "x": 540,
-     "y": 780,
-     "s": 1.8,
+     "y": 1010,
+     "s": 1.25,
      "emo": "hope"
     }
    ],
@@ -316,7 +327,7 @@
      "type": "diploma",
      "x": 800,
      "y": 1300,
-     "s": 0.6,
+     "s": 0.62,
      "r": 8,
      "t0": 0.3,
      "front": true
@@ -326,7 +337,7 @@
   {
    "from": 6,
    "word": "bilgisayarında",
-   "bg": "dark2",
+   "bg": "stage",
    "cam": {
     "z0": 1,
     "z1": 1.04
@@ -346,44 +357,49 @@
   {
    "from": 6,
    "word": "geleceğe",
-   "bg": "morning",
-   "mood": [
-    "#301020",
-    0.2
-   ],
+   "bg": "street",
+   "tod": "dusk",
    "cam": {
     "z0": 1,
-    "z1": 1.08
+    "z1": 1.1
    },
    "chars": [
     {
      "id": "ege",
      "x": 540,
      "y": 900,
-     "s": 1.9,
+     "s": 1.8,
      "emo": "hope",
      "lookY": -6
+    }
+   ],
+   "props": [
+    {
+     "type": "sparkle",
+     "n": 16,
+     "front": true
     }
    ]
   },
   {
    "from": 7,
-   "bg": "office",
-   "mood": [
-    "#10182a",
-    0.35
-   ],
+   "bg": "workspace",
+   "tod": "day",
+   "fg": "desk",
+   "screenGlow": "#ffffff",
    "cam": {
-    "z0": 1.05,
-    "z1": 1
+    "z0": 1.45,
+    "z1": 1.35,
+    "y0": -165,
+    "y1": -140
    },
    "chars": [
     {
-     "id": "anlatici",
+     "id": "ege",
      "x": 540,
-     "y": 900,
-     "s": 1.9,
-     "emo": "neutral"
+     "y": 1010,
+     "s": 1.25,
+     "emo": "determined"
     }
    ]
   },
@@ -404,17 +420,18 @@
      "c": "#ffd400",
      "size": 100,
      "t0": 0.2
+    },
+    {
+     "type": "sparkle",
+     "n": 14,
+     "front": true
     }
    ]
   },
   {
    "from": 7,
    "word": "kendini",
-   "bg": "morning",
-   "mood": [
-    "#301020",
-    0.15
-   ],
+   "bg": "stage",
    "cam": {
     "z0": 1,
     "z1": 1.08
@@ -424,7 +441,7 @@
      "id": "ege",
      "x": 540,
      "y": 900,
-     "s": 1.9,
+     "s": 1.8,
      "emo": "determined"
     }
    ],
@@ -434,14 +451,18 @@
      "t0": 0.1,
      "t1": 9,
      "b": "KENDİNİ GÖSTERMEK",
-     "front": true,
      "c": "#ffd400"
+    },
+    {
+     "type": "sparkle",
+     "n": 16,
+     "front": true
     }
    ]
   },
   {
    "from": 8,
-   "bg": "dark2",
+   "bg": "stage",
    "cam": {
     "z0": 1.03,
     "z1": 1
@@ -460,7 +481,7 @@
   },
   {
    "from": 9,
-   "bg": "dark2",
+   "bg": "stage",
    "cam": {
     "z0": 1,
     "z1": 1.04
@@ -480,28 +501,29 @@
      "t0": 0.1,
      "t1": 9,
      "b": "İŞ İLANLARI",
-     "front": true,
      "c": "#3a5bd9"
     }
    ]
   },
   {
    "from": 10,
-   "bg": "morning",
-   "mood": [
-    "#301020",
-    0.15
-   ],
+   "bg": "workspace",
+   "tod": "day",
+   "fg": "desk",
+   "screenGlow": "#ffffff",
+   "typing": true,
    "cam": {
     "z0": 1,
-    "z1": 1.09
+    "z1": 1.12,
+    "y0": 0,
+    "y1": 30
    },
    "chars": [
     {
      "id": "ege",
      "x": 540,
-     "y": 900,
-     "s": 1.9,
+     "y": 1010,
+     "s": 1.25,
      "emo": "hope"
     }
    ]
