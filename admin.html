@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Lathe Lab Admin</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin">
+<header class="top">
+  <a class="brand" href="./"><span class="logo"></span><b>Lathe</b>Lab <small>Admin</small></a>
+  <span class="grow"></span>
+  <button id="newBtn" class="primary" hidden>+ New order</button>
+  <button id="logout" hidden>Log out</button>
+</header>
+
+<main id="login" class="center">
+  <form id="loginForm" class="card narrow">
+    <h2>Admin login</h2>
+    <label>Password<input type="password" id="pw" autocomplete="current-password" required></label>
+    <button class="primary" type="submit">Log in</button>
+    <p class="err" id="loginErr"></p>
+  </form>
+</main>
+
+<main id="app" hidden>
+  <section class="stats" id="stats"></section>
+  <section class="bar">
+    <input type="text" id="q" placeholder="Search by order no, name, phone…">
+    <select id="statusFilter"></select>
+    <button id="reload">Refresh</button>
+  </section>
+  <section class="card tablewrap">
+    <table>
+      <thead><tr><th>Order</th><th>Date</th><th>Customer</th><th>Product</th><th>Qty</th><th>Status</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="hint" id="empty" hidden>No orders yet. Orders placed on the site appear here.</p>
+  </section>
+</main>
+
+<aside id="drawer" class="drawer" hidden>
+  <div class="drawer-in">
+    <button class="x" id="closeDrawer" aria-label="Close">×</button>
+    <h2 id="dId"></h2>
+    <p class="hint" id="dMeta"></p>
+    <div class="imgs">
+      <figure><img id="dPreview" alt="3D preview"><figcaption>3D preview</figcaption></figure>
+      <figure><img id="dLayout" alt="Print layout"><figcaption id="dLayoutCap"></figcaption><a id="dLayoutDl" class="btn" download>Download print file</a></figure>
+    </div>
+    <dl id="dInfo"></dl>
+    <label>Status<select id="dStatus"></select></label>
+    <label>Internal note<textarea id="dNote" rows="3" maxlength="1000"></textarea></label>
+    <div class="row"><button class="primary" id="dSave">Save</button><button class="danger" id="dDelete">Delete</button></div>
+    <p class="hint" id="dMsg"></p>
+  </div>
+</aside>
+
+<dialog id="newDlg">
+  <form id="newForm">
+    <h3>New order</h3>
+    <label>Full name<input type="text" name="name" required maxlength="120"></label>
+    <div class="two"><label>Phone<input type="text" name="phone" maxlength="40"></label><label>Email<input type="text" name="email" maxlength="120"></label></div>
+    <label>Delivery address<input type="text" name="address" maxlength="300"></label>
+    <div class="two"><label>Product<select name="model" id="newModel"></select></label><label>Quantity<input type="text" name="qty" value="1" inputmode="numeric"></label></div>
+    <div class="two"><label>Print width (mm)<input type="text" name="pw" value="200" inputmode="numeric"></label><label>Print height (mm)<input type="text" name="ph" value="90" inputmode="numeric"></label></div>
+    <label>Design file (PNG or JPG, optional)<input type="file" name="design" accept="image/png,image/jpeg"></label>
+    <label>Notes<input type="text" name="note" maxlength="500"></label>
+    <p class="err" id="newErr"></p>
+    <div class="row"><button type="button" id="newCancel">Cancel</button><button class="primary" type="submit">Create order</button></div>
+  </form>
+</dialog>
+
+<script src="admin.js"></script>
+</body>
+</html>

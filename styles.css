@@ -70,3 +70,10 @@ footer a{color:var(--mut)}
   .tabs{display:none}
   .viewport{height:50vh}
 }
+button.order{background:linear-gradient(135deg,var(--b),#c25cff);border-color:transparent;font-weight:700;color:#fff}
+dialog{background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:var(--r);padding:20px;width:min(480px,92vw)}
+dialog::backdrop{background:#000a}
+dialog form,dialog>div{display:flex;flex-direction:column;gap:10px}
+dialog label{display:flex;flex-direction:column;gap:4px;color:var(--mut);font-size:12px}
+dialog .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+dialog .big{font-size:32px;font-weight:800;color:var(--a);letter-spacing:1px}

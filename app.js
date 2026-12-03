@@ -28,6 +28,10 @@ const I18N = {
     snap:'Captura PNG', rec:'Grabar vídeo', stopRec:'Parar y exportar', share:'Compartir diseño', tag:'Estudio de maquetas 3D para tazas, vasos y latas', terms:'Términos', privacy:'Privacidad',
     copied:'Enlace copiado.', saved:'Guardado.', angle:'Ángulo (0–360):', tooBig:'La imagen supera 10 MB.', recErr:'Tu navegador no admite grabación de vídeo.' }
 };
+Object.assign(I18N.en, { order:'Place order', orderTitle:'New order', oName:'Full name', oPhone:'Phone', oEmail:'Email', oAddr:'Delivery address', oQty:'Quantity', oNote:'Notes',
+  oSend:'Send order', oCancel:'Cancel', oPrint:'Print area', orderOk:'Order received. Your order number:', orderErr:'Order could not be sent. Start the site with server.py.', oSending:'Sending…' });
+Object.assign(I18N.tr, { order:'Sipariş ver', orderTitle:'Yeni sipariş', oName:'Ad soyad', oPhone:'Telefon', oEmail:'E-posta', oAddr:'Teslimat adresi', oQty:'Adet', oNote:'Notlar',
+  oSend:'Siparişi gönder', oCancel:'Vazgeç', oPrint:'Baskı alanı', orderOk:'Siparişin alındı. Sipariş numaran:', orderErr:'Sipariş gönderilemedi. Siteyi server.py ile başlat.', oSending:'Gönderiliyor…' });
 let lang = localStorage.getItem('ll-lang') || (navigator.language || 'en').slice(0, 2);
 if (!I18N[lang]) lang = 'en';
 const t = k => (I18N[lang] && I18N[lang][k]) || I18N.en[k] || k;
@@ -180,15 +184,32 @@ const PX = 4; // px per mm
 const view2d = $('layout');
 const vctx = view2d.getContext('2d');
 const tex = bodyTex.image; const tctx = tex.getContext('2d');
-let items = []; let sel = null; let lw = 0, lh = 0;
+let items = []; let sel = null; let lw = 0, lh = 0; // lw/lh: print area in px
+let ox = 0, oy = 0, printMM = { w: 200, h: 90 };    // print area offset inside the body texture
 
+// Mugs and cups print on a 200 x 90 mm area (reduced only when the model is smaller);
+// cans print around the whole body.
+function printArea(m) {
+  const circ = (m.rT + m.rB) * Math.PI * 10, H = m.h * 10;
+  if (m.can) return { w: Math.round(circ), h: Math.round(H), circ, H };
+  return { w: Math.round(Math.min(200, circ - 5)), h: Math.round(Math.min(90, H - 5)), circ, H };
+}
 function sizeLayout(m, keep) {
-  const nw = Math.round((m.rT + m.rB) * Math.PI * 10 * PX), nh = Math.round(m.h * 10 * PX);
+  const pa = printArea(m), nw = pa.w * PX, nh = pa.h * PX;
   if (keep && lw) items.forEach(it => { it.x *= nw / lw; it.y *= nh / lh; });
-  lw = nw; lh = nh;
-  tex.width = view2d.width = lw; tex.height = view2d.height = lh;
-  $('layoutMM').textContent = `${Math.round(lw / PX)} × ${Math.round(lh / PX)} mm`;
+  lw = nw; lh = nh; printMM = { w: pa.w, h: pa.h };
+  tex.width = Math.round(pa.circ * PX); tex.height = Math.round(pa.H * PX);
+  ox = (tex.width - lw) / 2; oy = (tex.height - lh) / 2;
+  view2d.width = lw; view2d.height = lh;
+  $('layoutMM').textContent = `${pa.w} × ${pa.h} mm`;
   renderLayout();
+}
+// Clean print file (no guides) at k pixels per mm.
+function exportLayout(k = 12) {
+  const c = document.createElement('canvas'); c.width = Math.round(printMM.w * k); c.height = Math.round(printMM.h * k);
+  const g = c.getContext('2d'); g.fillStyle = colors.body; g.fillRect(0, 0, c.width, c.height);
+  g.scale(k / PX, k / PX); items.forEach(it => drawItem(g, it));
+  return c;
 }
 function itemSize(it) {
   if (it.type === 'img') return { w: it.w, h: it.h };
@@ -202,11 +223,13 @@ function drawItem(c, it) {
   c.restore();
 }
 function renderLayout() {
-  tctx.globalAlpha = 1; tctx.fillStyle = colors.body; tctx.fillRect(0, 0, lw, lh);
+  tctx.globalAlpha = 1; tctx.fillStyle = colors.body; tctx.fillRect(0, 0, tex.width, tex.height);
+  tctx.save(); tctx.translate(ox, oy); tctx.beginPath(); tctx.rect(0, 0, lw, lh); tctx.clip();
   items.forEach(it => drawItem(tctx, it));
+  tctx.restore();
   bodyTex.needsUpdate = true;
-  vctx.clearRect(0, 0, lw, lh); vctx.drawImage(tex, 0, 0);
-  // seam / handle hint
+  vctx.globalAlpha = 1; vctx.fillStyle = colors.body; vctx.fillRect(0, 0, lw, lh);
+  items.forEach(it => drawItem(vctx, it));
   vctx.save(); vctx.setLineDash([8, 8]); vctx.strokeStyle = '#7c5cff88'; vctx.lineWidth = 2;
   vctx.strokeRect(1, 1, lw - 2, lh - 2); vctx.restore();
   if (sel) {
@@ -345,7 +368,7 @@ $('angles').onclick = e => {
   }
   controls.update();
 };
-$('dlLayout').onclick = () => download(tex.toDataURL('image/png'), 'layout.png');
+$('dlLayout').onclick = () => download(exportLayout().toDataURL('image/png'), `layout-${printMM.w}x${printMM.h}mm.png`);
 
 /* ---------- export ---------- */
 function download(url, name) { const a = document.createElement('a'); a.href = url; a.download = name; a.click(); }
@@ -376,6 +399,38 @@ function loadHash() {
     [['cRim','rim'],['cInner','inner'],['cHandle','handle'],['cBody','body'],['cBg','bg']].forEach(([id, k]) => $(id).value = colors[k]);
   } catch {}
 }
+
+/* ---------- orders ---------- */
+const dlg = $('orderDlg');
+$('orderBtn').onclick = () => {
+  select(null);
+  $('orderSummary').textContent = `${state.model.name} · ${state.model.ml} ml · ${t('oPrint')} ${printMM.w} × ${printMM.h} mm`;
+  $('orderDone').hidden = true; $('orderForm').hidden = false;
+  dlg.showModal();
+};
+$('orderCancel').onclick = () => dlg.close();
+$('orderClose').onclick = () => dlg.close();
+$('orderForm').onsubmit = async e => {
+  e.preventDefault();
+  const f = new FormData(e.target), btn = $('orderSend');
+  renderer.render(scene, camera);
+  const payload = {
+    customer: { name: f.get('name'), phone: f.get('phone'), email: f.get('email'), address: f.get('address') },
+    qty: Math.max(1, parseInt(f.get('qty')) || 1), note: f.get('note'),
+    model: { id: state.model.id, name: state.model.name, ml: state.model.ml },
+    printMM, colors: { ...colors },
+    layoutPng: exportLayout(12).toDataURL('image/png'),
+    previewJpg: renderer.domElement.toDataURL('image/jpeg', 0.88)
+  };
+  btn.disabled = true; btn.textContent = t('oSending');
+  try {
+    const r = await fetch('/api/orders', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+    if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || r.status);
+    const { id } = await r.json();
+    $('orderForm').hidden = true; $('orderDone').hidden = false; $('orderNo').textContent = id; e.target.reset();
+  } catch (err) { toast(t('orderErr')); dlg.close(); }
+  btn.disabled = false; btn.textContent = t('oSend');
+};
 
 /* ---------- loop ---------- */
 function resize() {

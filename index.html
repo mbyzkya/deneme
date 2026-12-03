@@ -91,14 +91,38 @@
       <button id="snap" class="primary" data-i18n="snap">Snapshot PNG</button>
       <button id="rec" data-i18n="rec">Record video</button>
       <button id="share" data-i18n="share">Share design</button>
+      <button id="orderBtn" class="order" data-i18n="order">Place order</button>
     </div>
     <p class="toast" id="toast" role="status"></p>
   </aside>
 </main>
 
+<dialog id="orderDlg">
+  <form id="orderForm">
+    <h3 data-i18n="orderTitle">New order</h3>
+    <p class="hint" id="orderSummary"></p>
+    <label><span data-i18n="oName">Full name</span><input type="text" name="name" required maxlength="120" autocomplete="name"></label>
+    <div class="two">
+      <label><span data-i18n="oPhone">Phone</span><input type="text" name="phone" required maxlength="40" autocomplete="tel"></label>
+      <label><span data-i18n="oEmail">Email</span><input type="text" name="email" maxlength="120" autocomplete="email"></label>
+    </div>
+    <label><span data-i18n="oAddr">Delivery address</span><input type="text" name="address" required maxlength="300" autocomplete="street-address"></label>
+    <div class="two">
+      <label><span data-i18n="oQty">Quantity</span><input type="text" name="qty" value="1" inputmode="numeric" maxlength="4"></label>
+      <label><span data-i18n="oNote">Notes</span><input type="text" name="note" maxlength="500"></label>
+    </div>
+    <div class="row"><button type="button" id="orderCancel" data-i18n="oCancel">Cancel</button><button type="submit" id="orderSend" class="primary" data-i18n="oSend">Send order</button></div>
+  </form>
+  <div id="orderDone" hidden>
+    <h3 data-i18n="orderOk">Order received. Your order number:</h3>
+    <p class="big" id="orderNo"></p>
+    <button type="button" id="orderClose" class="primary">OK</button>
+  </div>
+</dialog>
+
 <footer>
   <span>© 2026 Lathe Lab — <span data-i18n="tag">3D mockup studio for mugs, cups and cans</span></span>
-  <span><a href="#terms" data-i18n="terms">Terms</a> · <a href="#privacy" data-i18n="privacy">Privacy</a></span>
+  <span><a href="#terms" data-i18n="terms">Terms</a> · <a href="#privacy" data-i18n="privacy">Privacy</a> · <a href="admin.html">Admin</a></span>
 </footer>
 
 <section class="legal" id="terms"><h2>Terms of use</h2><p>Lathe Lab runs entirely in your browser. Images you add are never uploaded; they stay on your device. You are responsible for having the rights to any artwork you use. The tool is provided as is, without warranty.</p><a href="#">Close</a></section>
