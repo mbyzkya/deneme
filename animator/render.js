@@ -12,7 +12,7 @@ const fs = require('fs'), path = require('path');
   await page.evaluate(t => window.load(t), tl);
   const args = ['-y', '-v', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'mjpeg', '-i', '-'];
   const aud = tl.audio || [];
-  aud.forEach(a => args.push('-i', a.file));
+  aud.forEach(a => { if (a.ss) args.push('-ss', String(a.ss)); args.push('-i', a.file); });
   if (aud.length) {
     const f = aud.map((a, i) => `[${i + 1}:a]adelay=${Math.round(a.start * 1000)}|${Math.round(a.start * 1000)},volume=${a.vol ?? 1}[a${i}]`).join(';');
     args.push('-filter_complex', f + ';' + aud.map((_, i) => `[a${i}]`).join('') + `amix=inputs=${aud.length}:normalize=0,apad[aout]`, '-map', '0:v', '-map', '[aout]', '-t', String(dur));

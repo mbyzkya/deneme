@@ -30,12 +30,14 @@ cum = list(itertools.accumulate(chars))
 exp = [vt2real(V * c / tot) for c in cum]
 n, m = len(S), len(segs)
 INF = 1e9
+vend = [real2vt(e) for e in ends_c]          # segment sonlarının sesli-süre karşılığı
+expd = [V * c / tot for c in chars]          # beklenen cümle süreleri
 dp = [[INF] * m for _ in range(n)]; bk = [[-1] * m for _ in range(n)]
-for j in range(m): dp[0][j] = abs(ends_c[j] - exp[0])
+for j in range(m): dp[0][j] = abs(vend[j] - expd[0])
 for i in range(1, n):
     for j in range(i, m):
         for k in range(i - 1, j):
-            c = dp[i - 1][k] + abs(ends_c[j] - exp[i])
+            c = dp[i - 1][k] + abs((vend[j] - vend[k]) - expd[i])
             if c < dp[i][j]: dp[i][j] = c; bk[i][j] = k
 j = m - 1; idx = [0] * n
 for i in range(n - 1, -1, -1): idx[i] = j; j = bk[i][j]
@@ -81,8 +83,29 @@ for k, sc in enumerate(d["scenes"]):
 for k, sc in enumerate(scenes):
     sc["end"] = scenes[k + 1]["start"] if k + 1 < len(scenes) else dur + .3
     sc.pop("from"); sc.pop("to", None); sc.pop("word", None)
+def wstart(si, pre):
+    return next(w for w in SW[si] if norm(w["t"]).startswith(pre.lower()))["s"]
+for sc in scenes:
+    for p in sc.get("props", []):
+        if "aw" in p: p["t0"] = round(wstart(*p.pop("aw")) - sc["start"] - .03, 3)
+        if "uw" in p: p["t1"] = round(wstart(*p.pop("uw")) - sc["start"] - .03, 3)
+        for m in p.get("msgs", []):
+            if "aw" in m: m["at"] = round(wstart(*m.pop("aw")) - sc["start"] - (p.get("t0", 0)) - .5 - .03, 3)
 tl = {"fps": FPS, "duration": dur + .3, "hlMode": "emph", "header": d.get("header"), "scenes": scenes, "captions": captions, "env": ({d["narrator"]: [{"start": 0, "v": [round(float(x), 3) for x in v]}]} if d.get("narrator") else {}),
       "audio": [{"file": d["audio"], "start": 0, "vol": 1}]}
 json.dump(tl, open(sys.argv[1].replace(".def", ""), "w"), ensure_ascii=False)
+if d.get("parts"):
+    import copy
+    parts = d["parts"]
+    for pi, pt in enumerate(parts):
+        T0 = 0 if pt["from"] == 0 else (send[pt["from"] - 1] + sstart[pt["from"]]) / 2
+        T1 = tl["duration"] if pi + 1 == len(parts) else (send[parts[pi + 1]["from"] - 1] + sstart[parts[pi + 1]["from"]]) / 2
+        sub = copy.deepcopy(tl); sub["duration"] = T1 - T0
+        sub["scenes"] = [dict(sc, start=max(sc["start"], T0) - T0, end=min(sc["end"], T1) - T0) for sc in tl["scenes"] if sc["end"] > T0 + .01 and sc["start"] < T1 - .01]
+        sub["captions"] = [dict(c, start=c["start"] - T0, end=c["end"] - T0, w=[dict(w, s=w["s"] - T0, e=w["e"] - T0) for w in c["w"]]) for c in tl["captions"] if c["start"] >= T0 - .01 and c["start"] < T1]
+        sub["audio"] = [{"file": d["audio"], "start": 0, "ss": round(T0, 3), "vol": 1}]
+        sub["header"] = dict(d["header"], badge=pt["badge"])
+        json.dump(sub, open(f"sections/{pt['name']}.json", "w"), ensure_ascii=False)
+        print(pt["name"], round(T0, 2), "->", round(T1, 2), round(T1 - T0, 1), "sn")
 for i, s in enumerate(S): print(f"S{i+1} {sstart[i]:5.2f}-{send[i]:5.2f}  {s[:50]}")
 for k, sc in enumerate(scenes): print("scene", k, round(sc["start"], 2), round(sc["end"], 2), sc["bg"])
