@@ -9,12 +9,13 @@
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="./"><span class="logo"></span><b>Lathe</b>Lab</a>
+  <a class="brand" href="index.html"><span class="logo"></span><b>Lathe</b>Lab</a>
   <nav class="tabs" id="cats">
     <button class="on" data-cat="drink" data-i18n="catDrink">Mugs &amp; Cups</button>
     <button data-cat="can" data-i18n="catCan">Cans</button>
     <button data-cat="all" data-i18n="catAll">All models</button>
   </nav>
+  <button id="adminBtn" class="adminbtn" data-i18n="admin">Admin</button>
   <select id="lang" aria-label="Language">
     <option value="en">English</option><option value="tr">Türkçe</option>
     <option value="de">Deutsch</option><option value="es">Español</option>
@@ -96,6 +97,15 @@
   </aside>
 </main>
 
+<dialog id="adminDlg">
+  <form id="adminForm">
+    <h3 data-i18n="aTitle">Admin login</h3>
+    <label><span data-i18n="aPass">Password</span><input type="password" id="adminPw" autocomplete="current-password" required></label>
+    <p class="err" id="adminErr"></p>
+    <div class="row"><button type="button" id="adminCancel" data-i18n="oCancel">Cancel</button><button type="submit" class="primary" data-i18n="aLogin">Log in</button></div>
+  </form>
+</dialog>
+
 <dialog id="orderDlg">
   <form id="orderForm">
     <h3 data-i18n="orderTitle">New order</h3>
@@ -121,7 +131,7 @@
 
 <footer>
   <span>© 2026 Lathe Lab — <span data-i18n="tag">3D mockup studio for mugs, cups and cans</span></span>
-  <span><a href="#terms" data-i18n="terms">Terms</a> · <a href="#privacy" data-i18n="privacy">Privacy</a> · <a href="admin.html">Admin</a></span>
+  <span><a href="#terms" data-i18n="terms">Terms</a> · <a href="#privacy" data-i18n="privacy">Privacy</a> · <a href="admin.html" id="adminLink" data-i18n="admin">Admin</a></span>
 </footer>
 
 <section class="legal" id="terms"><h2>Terms of use</h2><p>Lathe Lab runs entirely in your browser. Images you add are never uploaded; they stay on your device. You are responsible for having the rights to any artwork you use. The tool is provided as is, without warranty.</p><a href="#">Close</a></section>

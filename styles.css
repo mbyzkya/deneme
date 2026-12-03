@@ -7,7 +7,7 @@ button{background:var(--card);border:1px solid var(--line);border-radius:10px;pa
 button:hover{border-color:var(--b)}
 button.on,button.primary{background:linear-gradient(135deg,var(--a),#6dffb0);color:#0b0d14;border-color:transparent;font-weight:700}
 button.danger:hover{border-color:#ff5c7a;color:#ff8da1}
-select,input[type=text]{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;width:100%}
+select,input[type=text],input[type=password]{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;width:100%}
 .top{display:flex;align-items:center;gap:20px;padding:12px 20px;border-bottom:1px solid var(--line);backdrop-filter:blur(8px);position:sticky;top:0;z-index:5;background:#0b0d14cc}
 .brand{display:flex;align-items:center;gap:8px;color:var(--txt);text-decoration:none;font-size:18px;letter-spacing:.3px}
 .brand b{color:var(--a)}
@@ -79,3 +79,5 @@ dialog .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 dialog .big{font-size:32px;font-weight:800;color:var(--a);letter-spacing:1px}
 #bootErr{margin:20px;padding:14px 16px;border:1px solid #ff5c7a;border-radius:var(--r);background:#2a1019;color:#ffd0d8}
 #bootErr code{background:#0006;padding:1px 6px;border-radius:6px}
+.err{color:#ff8da1;min-height:18px;font-size:12px}
+button.adminbtn{border-radius:999px}

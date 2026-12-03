@@ -31,6 +31,8 @@ Object.assign(I18N.en, { order:'Place order', orderTitle:'New order', oName:'Ful
   oSend:'Send order', oCancel:'Cancel', oPrint:'Print area', orderOk:'Order received. Your order number:', orderErr:'Order could not be sent. Start the site with server.py.', oSending:'Sending…' });
 Object.assign(I18N.tr, { order:'Sipariş ver', orderTitle:'Yeni sipariş', oName:'Ad soyad', oPhone:'Telefon', oEmail:'E-posta', oAddr:'Teslimat adresi', oQty:'Adet', oNote:'Notlar',
   oSend:'Siparişi gönder', oCancel:'Vazgeç', oPrint:'Baskı alanı', orderOk:'Siparişin alındı. Sipariş numaran:', orderErr:'Sipariş gönderilemedi. Siteyi server.py ile başlat.', oSending:'Gönderiliyor…' });
+Object.assign(I18N.en, { admin:'Admin', aTitle:'Admin login', aPass:'Password', aLogin:'Log in', aWrong:'Wrong password.', aErr:'Could not log in.' });
+Object.assign(I18N.tr, { admin:'Yönetim', aTitle:'Yönetici girişi', aPass:'Şifre', aLogin:'Giriş yap', aWrong:'Şifre yanlış.', aErr:'Giriş yapılamadı.' });
 let lang = localStorage.getItem('ll-lang') || (navigator.language || 'en').slice(0, 2);
 if (!I18N[lang]) lang = 'en';
 const t = k => (I18N[lang] && I18N[lang][k]) || I18N.en[k] || k;
@@ -432,6 +434,20 @@ $('orderForm').onsubmit = async e => {
     $('orderForm').hidden = true; $('orderDone').hidden = false; $('orderNo').textContent = id; e.target.reset();
   } catch (err) { toast(t('orderErr')); dlg.close(); }
   btn.disabled = false; btn.textContent = t('oSend');
+};
+
+/* ---------- admin entry ---------- */
+$('adminBtn').onclick = () => { $('adminErr').textContent = ''; $('adminPw').value = ''; $('adminDlg').showModal(); $('adminPw').focus(); };
+$('adminLink').onclick = e => { e.preventDefault(); $('adminBtn').click(); };
+$('adminCancel').onclick = () => $('adminDlg').close();
+$('adminForm').onsubmit = async e => {
+  e.preventDefault();
+  try {
+    const r = await fetch('/api/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password: $('adminPw').value }) });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(r.status === 401 ? 'wrong' : 'err');
+    sessionStorage.setItem('ll-admin', d.token); location.href = 'admin.html';
+  } catch (err) { $('adminErr').textContent = err.message === 'wrong' ? t('aWrong') : t('aErr'); }
 };
 
 /* ---------- loop ---------- */
