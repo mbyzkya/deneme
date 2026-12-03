@@ -19,8 +19,9 @@ function el(tag, props = {}, ...kids) {
   return e;
 }
 const fmt = iso => new Date(iso).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' });
-const fileUrl = n => window.llFileUrl ? window.llFileUrl(n) : `/files/${n}?t=${encodeURIComponent(token)}`;
-const dlUrl = n => window.llFileUrl ? fileUrl(n) : fileUrl(n) + '&dl=1';
+const localUrl = n => (window.llFileUrl && window.llFileUrl(n)) || '';
+const fileUrl = n => localUrl(n) || `/files/${n}?t=${encodeURIComponent(token)}`;
+const dlUrl = n => localUrl(n) ? fileUrl(n) : fileUrl(n) + '&dl=1';
 
 /* ---------- auth ---------- */
 function show(loggedIn) {

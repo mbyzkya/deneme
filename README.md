@@ -4,6 +4,11 @@
 
 ## Run
 
+Easiest: double-click `start.bat` (Windows) or `start.command` (Mac). Without Python, the site opens in offline mode
+(orders and the admin panel then work inside this browser only; admin password in offline mode: `1234`).
+
+Or from a terminal:
+
 ```
 python3 server.py
 ```
@@ -25,3 +30,6 @@ Back up the `data/` folder to keep your orders.
   create orders by hand (with an uploaded design), delete orders.
 
 Only the Python standard library is used. Do not expose the server to the internet without HTTPS in front of it.
+
+The site is loaded from `app.bundle.js` (built from `app.js` + Three.js). After editing `app.js`, rebuild with:
+`npx esbuild app.js --bundle --minify --format=iife --alias:three=./vendor/three.module.min.js --outfile=app.bundle.js`
