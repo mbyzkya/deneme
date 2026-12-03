@@ -1,0 +1,300 @@
+{
+ "audio": "audio/b1.mp3",
+ "sentences": [
+  "Yıllarca bunun için çalışmıştı.",
+  "Dersler, sınavlar, projeler, uykusuz geceler...",
+  "Ve sonunda beklediği gün gelmişti.",
+  "Üniversiteden mezun olmuştu.",
+  "Artık kendi ayakları üzerinde durabilecek, sevdiği işi yapabilecek ve hayallerini gerçekleştirebilecekti.",
+  "En azından o, böyle düşünüyordu.",
+  "Elinde bir diploma, bilgisayarında birbirinden farklı tasarımlar ve geleceğe dair büyük umutları vardı.",
+  "Tek bir isteği vardı: Bir yerde işe başlamak, kendini göstermek ve öğrendiklerini hayata geçirmek.",
+  "Bilgisayarını açtı.",
+  "İş ilanları sitesine girdi.",
+  "Yeni hayatının ilk adımını atmaya hazırdı."
+ ],
+ "scenes": [
+  {
+   "from": 0,
+   "bg": "room",
+   "cam": {
+    "z0": 1,
+    "z1": 1.07
+   },
+   "chars": [
+    {
+     "id": "ege",
+     "x": 540,
+     "y": 780,
+     "s": 1.8,
+     "emo": "hope"
+    }
+   ],
+   "props": [
+    {
+     "type": "diploma",
+     "x": 800,
+     "y": 1330,
+     "s": 0.6,
+     "r": 8,
+     "t0": 0.6,
+     "front": true
+    }
+   ]
+  },
+  {
+   "from": 1,
+   "bg": "desk",
+   "cam": {
+    "z0": 1.06,
+    "z1": 1
+   },
+   "chars": [
+    {
+     "id": "ege",
+     "x": 540,
+     "y": 820,
+     "s": 1.7,
+     "emo": "tired"
+    }
+   ],
+   "props": [
+    {
+     "type": "card",
+     "x": 540,
+     "y": 1275,
+     "s": 0.8,
+     "t0": 0.15,
+     "t1": 0.82,
+     "title": "Ders",
+     "text": "DERSLER",
+     "c": "#3a5bd9",
+     "front": true
+    },
+    {
+     "type": "card",
+     "x": 540,
+     "y": 1275,
+     "s": 0.8,
+     "t0": 0.82,
+     "t1": 1.58,
+     "title": "Sınav",
+     "text": "SINAVLAR",
+     "c": "#e5484d",
+     "front": true
+    },
+    {
+     "type": "card",
+     "x": 540,
+     "y": 1275,
+     "s": 0.8,
+     "t0": 1.58,
+     "t1": 2.35,
+     "title": "Proje",
+     "text": "PROJELER",
+     "c": "#2f9e8f",
+     "front": true
+    },
+    {
+     "type": "card",
+     "x": 540,
+     "y": 1275,
+     "s": 0.8,
+     "t0": 2.35,
+     "t1": 9,
+     "title": "Uykusuz",
+     "text": "GECELER",
+     "c": "#9b5de5",
+     "front": true
+    }
+   ]
+  },
+  {
+   "from": 2,
+   "bg": "room",
+   "cam": {
+    "z0": 1.04,
+    "z1": 1
+   },
+   "chars": [
+    {
+     "id": "ege",
+     "x": 540,
+     "y": 900,
+     "s": 1.9,
+     "emo": "happy"
+    }
+   ]
+  },
+  {
+   "from": 3,
+   "bg": "morning",
+   "cam": {
+    "z0": 1,
+    "z1": 1.08
+   },
+   "chars": [
+    {
+     "id": "ege",
+     "x": 540,
+     "y": 900,
+     "s": 1.9,
+     "emo": "happy"
+    }
+   ],
+   "props": [
+    {
+     "type": "stamp",
+     "x": 540,
+     "y": 1300,
+     "c": "#2fb457",
+     "text": "MEZUN!",
+     "t0": 0.5,
+     "front": true
+    }
+   ]
+  },
+  {
+   "from": 4,
+   "bg": "outside",
+   "cam": {
+    "z0": 1,
+    "z1": 1.07,
+    "y1": -20
+   },
+   "chars": [
+    {
+     "id": "ege",
+     "x": 540,
+     "y": 900,
+     "s": 1.9,
+     "emo": "hope",
+     "lookY": -5
+    }
+   ]
+  },
+  {
+   "from": 5,
+   "bg": "night",
+   "cam": {
+    "z0": 1.07,
+    "z1": 1
+   },
+   "chars": [
+    {
+     "id": "ege",
+     "x": 540,
+     "y": 900,
+     "s": 1.9,
+     "emo": "thinking",
+     "look": -8
+    }
+   ]
+  },
+  {
+   "from": 6,
+   "bg": "desk",
+   "cam": {
+    "z0": 1,
+    "z1": 1.05
+   },
+   "capY": 210,
+   "chars": [
+    {
+     "id": "ege",
+     "x": 540,
+     "y": 760,
+     "s": 1.5,
+     "emo": "happy"
+    }
+   ],
+   "props": [
+    {
+     "type": "laptop",
+     "x": 540,
+     "y": 1480,
+     "s": 0.9,
+     "t0": 0.2,
+     "content": "portfolio",
+     "front": true
+    }
+   ]
+  },
+  {
+   "from": 7,
+   "bg": "morning",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1
+   },
+   "chars": [
+    {
+     "id": "ege",
+     "x": 540,
+     "y": 900,
+     "s": 1.9,
+     "emo": "determined"
+    }
+   ],
+   "props": [
+    {
+     "type": "text",
+     "x": 540,
+     "y": 1340,
+     "size": 96,
+     "c": "#ffd400",
+     "text": "KENDİNİ GÖSTER",
+     "t0": 1.5,
+     "front": true
+    }
+   ]
+  },
+  {
+   "from": 8,
+   "bg": "desk",
+   "cam": {
+    "z0": 1,
+    "z1": 1.05
+   },
+   "capY": 210,
+   "chars": [
+    {
+     "id": "ege",
+     "x": 540,
+     "y": 760,
+     "s": 1.5,
+     "emo": "hope",
+     "look": 6
+    }
+   ],
+   "props": [
+    {
+     "type": "laptop",
+     "x": 540,
+     "y": 1480,
+     "s": 0.9,
+     "t0": 0.1,
+     "content": "jobs",
+     "front": true
+    }
+   ]
+  },
+  {
+   "from": 10,
+   "bg": "morning",
+   "cam": {
+    "z0": 1,
+    "z1": 1.08
+   },
+   "chars": [
+    {
+     "id": "ege",
+     "x": 540,
+     "y": 900,
+     "s": 1.9,
+     "emo": "hope"
+    }
+   ]
+  }
+ ]
+}

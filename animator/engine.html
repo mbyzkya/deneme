@@ -5,9 +5,9 @@ html,body{margin:0;background:#000;overflow:hidden}
 #stage{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:'Inter',sans-serif}
 svg{position:absolute;left:0;top:0}
 #cap{position:absolute;left:40px;right:40px;top:1330px;height:260px;display:flex;align-items:center;justify-content:center;text-align:center}
-#cap span{font-weight:900;font-size:92px;line-height:1.08;color:#fff;letter-spacing:-1px;
+#cap span{font-weight:900;font-size:92px;line-height:1.08;color:#fff;letter-spacing:-1px;word-spacing:.16em;
  -webkit-text-stroke:0;text-shadow:0 0 0 #000,4px 4px 0 #000,-4px 4px 0 #000,4px -4px 0 #000,-4px -4px 0 #000,0 6px 14px rgba(0,0,0,.55);text-transform:none}
-#cap b{color:#ffd400;display:inline-block;transform:scale(1.08)}
+#cap b{color:#ffd400}
 </style></head>
 <body><div id="stage"><svg id="svg" width="1080" height="1920" viewBox="0 0 1080 1920"></svg><div id="cap"></div></div>
 <script>
@@ -176,6 +176,7 @@ function drawScene(t){
   let out=BG[sc.bg||'room'](t);
   // sahne objeleri
   const props=(sc.props||[]).map(p=>{
+    if(p.t1!==undefined&&lt>p.t1)return '';
     const q={...p};
     if(q.screen&&typeof q.content==='string'){}
     if(typeof q.content==='string'){const f=SCR[q.content];q.content=f}
@@ -198,6 +199,8 @@ function drawScene(t){
 function drawCaption(t){
   const el=document.getElementById('cap');
   const cs=(TL.captions||[]);
+  const sc=TL.scenes.find(s=>t>=s.start&&t<s.end)||{};
+  el.style.top=(sc.capY||1450)+'px';
   const c=cs.find(c=>t>=c.start&&t<c.end);
   if(!c){el.innerHTML='';return}
   const idx=c.w.findIndex((w,i)=>t>=w.s&&t<w.e);
