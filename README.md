@@ -20,7 +20,8 @@ Back up the `data/` folder to keep your orders.
 - 13 parametric models, color controls, animation and angles, PNG snapshot, WEBM video, share link, 4 languages.
 - Mugs and cups print on a 200 x 90 mm area (smaller models are reduced automatically); cans print around the body.
 - "Place order" sends name, phone, address, quantity, the 3D preview and a print file (12 px/mm, 2400 x 1080 px for 200 x 90 mm).
-- Admin: order list with search and status filters, order detail with preview and print-file download, status and internal note,
+- Admin: order list with design thumbnails, search and status filters; order detail with the print file (full-size viewer, 12 px/mm),
+  the 3D preview and every image the customer uploaded at its original quality (download included); status and internal note,
   create orders by hand (with an uploaded design), delete orders.
 
 Only the Python standard library is used. Do not expose the server to the internet without HTTPS in front of it.

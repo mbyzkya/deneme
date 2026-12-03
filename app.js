@@ -288,8 +288,9 @@ function addImageFile(file) {
   const url = URL.createObjectURL(file), img = new Image();
   img.onload = () => {
     const k = Math.min(1, lh * 0.8 / img.height, lw * 0.5 / img.width);
-    const it = { type:'img', img, w: img.width * k, h: img.height * k, x: lw / 2, y: lh / 2, s: 1, rot: 0, op: 1 };
+    const it = { type:'img', img, name: file.name, ow: img.width, oh: img.height, src: null, w: img.width * k, h: img.height * k, x: lw / 2, y: lh / 2, s: 1, rot: 0, op: 1 };
     items.push(it); select(it); URL.revokeObjectURL(url);
+    const fr = new FileReader(); fr.onload = () => { it.src = fr.result; }; fr.readAsDataURL(file); // keep the original file for the order
   };
   img.src = url;
 }
@@ -419,6 +420,8 @@ $('orderForm').onsubmit = async e => {
     qty: Math.max(1, parseInt(f.get('qty')) || 1), note: f.get('note'),
     model: { id: state.model.id, name: state.model.name, ml: state.model.ml },
     printMM, colors: { ...colors },
+    assets: [...new Map(items.filter(i => i.type === 'img' && i.src).map(i => [i.src, i])).values()].slice(0, 6)
+      .map(i => ({ name: i.name, dataUrl: i.src, w: i.ow, h: i.oh })),
     layoutPng: exportLayout(12).toDataURL('image/png'),
     previewJpg: renderer.domElement.toDataURL('image/jpeg', 0.88)
   };

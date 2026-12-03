@@ -19,7 +19,7 @@ DESIGNS = os.path.join(DATA, 'designs')
 ORDERS_FILE = os.path.join(DATA, 'orders.json')
 STATIC_EXT = {'.html', '.css', '.js', '.png', '.ico', '.svg'}
 STATUSES = ['new', 'confirmed', 'production', 'shipped', 'delivered', 'cancelled']
-MAX_BODY = 30 * 1024 * 1024
+MAX_BODY = 90 * 1024 * 1024
 LOCK = threading.Lock()
 TOKENS = {}          # token -> expiry
 HITS = {}            # ip -> [timestamps] for order / login throttling
@@ -68,6 +68,13 @@ def throttle(ip, bucket, limit, window):
 
 def clean(s, n):
     return str(s or '').strip()[:n]
+
+
+def to_int(v):
+    try:
+        return max(0, min(100000, int(v)))
+    except (TypeError, ValueError):
+        return 0
 
 
 def decode_image(data_url, kinds=('png', 'jpeg')):
@@ -119,6 +126,10 @@ def create_order(p, admin=False):
             files[key] = decode_image(p[field], kinds)
         elif key == 'layout' and not admin:
             raise ValueError('design is required')
+    assets = []   # original images the customer uploaded, kept at their uploaded quality
+    for a in (p.get('assets') or [])[:6]:
+        raw, ext = decode_image((a or {}).get('dataUrl'))
+        assets.append((raw, ext, clean(a.get('name'), 80) or 'image', to_int(a.get('w')), to_int(a.get('h'))))
     with LOCK:
         orders = load_orders()
         n = max([int(o['id'][3:]) for o in orders] + [0]) + 1
@@ -129,6 +140,12 @@ def create_order(p, admin=False):
             with open(os.path.join(DESIGNS, fname), 'wb') as f:
                 f.write(raw)
             order[key + 'File'] = fname
+        order['assets'] = []
+        for i, (raw, ext, nm, w, h) in enumerate(assets, 1):
+            fname = f"{order['id']}-asset{i}.{ext}"
+            with open(os.path.join(DESIGNS, fname), 'wb') as f:
+                f.write(raw)
+            order['assets'].append({'file': fname, 'name': nm, 'w': w, 'h': h, 'bytes': len(raw)})
         orders.append(order)
         save_orders(orders)
     return order
@@ -191,7 +208,7 @@ class Handler(BaseHTTPRequestHandler):
             with LOCK:
                 o = next((x for x in load_orders() if x['id'] == m.group(1)), None)
             return self.send(200, o) if o else self.err(404, 'not found')
-        m = re.match(r'^/files/(LL-\d+-(?:layout|preview)\.(?:png|jpg))$', path)
+        m = re.match(r'^/files/(LL-\d+-(?:layout|preview|asset\d)\.(?:png|jpg))$', path)
         if m:
             if not self.authed(q):
                 return self.err(401, 'login required')

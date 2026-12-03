@@ -19,6 +19,8 @@ function el(tag, props = {}, ...kids) {
   return e;
 }
 const fmt = iso => new Date(iso).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' });
+const fileUrl = n => window.llFileUrl ? window.llFileUrl(n) : `/files/${n}?t=${encodeURIComponent(token)}`;
+const dlUrl = n => window.llFileUrl ? fileUrl(n) : fileUrl(n) + '&dl=1';
 
 /* ---------- auth ---------- */
 function show(loggedIn) {
@@ -56,7 +58,8 @@ function renderRows() {
   const tb = $('rows'); tb.replaceChildren();
   $('empty').hidden = orders.length > 0;
   list.forEach(o => {
-    const tr = el('tr', {}, el('td', { textContent: o.id }), el('td', { textContent: fmt(o.createdAt) }),
+    const thumb = o.layoutFile ? el('img', { className: 'thumb', src: fileUrl(o.layoutFile), alt: '', loading: 'lazy' }) : el('span', { textContent: '-' });
+    const tr = el('tr', {}, el('td', {}, thumb), el('td', { textContent: o.id }), el('td', { textContent: fmt(o.createdAt) }),
       el('td', { textContent: o.customer.name }), el('td', { textContent: `${o.model.name} ${o.model.ml} ml` }),
       el('td', { textContent: o.qty }), el('td', {}, el('span', { className: 'pill ' + o.status, textContent: STATUS[o.status] })));
     tr.onclick = () => openOrder(o.id);
@@ -75,11 +78,23 @@ function openOrder(id) {
   current = o; deleteArm = false; $('dDelete').textContent = 'Delete'; $('dMsg').textContent = '';
   $('dId').textContent = o.id;
   $('dMeta').textContent = `${fmt(o.createdAt)} · ${o.source === 'admin' ? 'created in admin' : 'placed on the site'}`;
-  const f = n => window.llFileUrl ? window.llFileUrl(n) : `/files/${n}?t=${encodeURIComponent(token)}`;
-  $('dPreview').hidden = !o.previewFile; if (o.previewFile) $('dPreview').src = f(o.previewFile);
-  $('dLayout').hidden = !o.layoutFile; $('dLayoutDl').hidden = !o.layoutFile;
-  if (o.layoutFile) { $('dLayout').src = f(o.layoutFile); $('dLayoutDl').href = window.llFileUrl ? f(o.layoutFile) : f(o.layoutFile) + '&dl=1'; }
-  $('dLayoutCap').textContent = `Print file · ${o.printMM.w} × ${o.printMM.h} mm`;
+  $('dPreview').hidden = !o.previewFile; if (o.previewFile) $('dPreview').src = fileUrl(o.previewFile);
+  $('dLayout').hidden = !o.layoutFile; $('dLayoutDl').hidden = $('dLayoutView').hidden = !o.layoutFile;
+  const cap = `Print file · ${o.printMM.w} × ${o.printMM.h} mm`;
+  $('dLayoutCap').textContent = cap;
+  if (o.layoutFile) {
+    $('dLayout').onload = () => { $('dLayoutCap').textContent = `${cap} · ${$('dLayout').naturalWidth} × ${$('dLayout').naturalHeight} px`; };
+    $('dLayout').src = fileUrl(o.layoutFile); $('dLayoutDl').href = dlUrl(o.layoutFile);
+    $('dLayoutDl').setAttribute('download', o.layoutFile);
+  }
+  const assets = o.assets || [], box = $('dAssets'); box.replaceChildren();
+  $('dAssetsTitle').hidden = box.hidden = !assets.length;
+  assets.forEach(a => {
+    const img = el('img', { src: fileUrl(a.file), alt: a.name, loading: 'lazy' });
+    img.onclick = () => openLightbox(fileUrl(a.file), `${a.name} · ${a.w} × ${a.h} px · ${(a.bytes / 1024).toFixed(0)} KB`);
+    const dl = el('a', { className: 'btn', href: dlUrl(a.file), textContent: 'Download original' }); dl.setAttribute('download', a.name || a.file);
+    box.append(el('div', { className: 'asset' }, img, el('b', { textContent: a.name }), el('span', { textContent: `${a.w} × ${a.h} px · ${(a.bytes / 1024).toFixed(0)} KB` }), dl));
+  });
   const rows = [['Customer', o.customer.name], ['Phone', o.customer.phone || '-'], ['Email', o.customer.email || '-'], ['Address', o.customer.address || '-'],
     ['Product', `${o.model.name} · ${o.model.ml} ml`], ['Quantity', o.qty], ['Print area', `${o.printMM.w} × ${o.printMM.h} mm`], ['Customer note', o.note || '-']];
   const dl = $('dInfo'); dl.replaceChildren();
@@ -127,6 +142,19 @@ $('newForm').onsubmit = async e => {
     e.target.reset(); $('newDlg').close(); await load(); openOrder(o.id);
   } catch (err) { $('newErr').textContent = err.message; }
 };
+
+/* ---------- full-size viewer ---------- */
+function openLightbox(src, caption) {
+  $('lbImg').src = src; $('lbImg').classList.remove('full'); $('lbFit').textContent = '100%';
+  $('lbCap').textContent = caption || ''; $('lightbox').hidden = false;
+}
+const closeLightbox = () => { $('lightbox').hidden = true; $('lbImg').removeAttribute('src'); };
+const toggleZoom = () => { const full = $('lbImg').classList.toggle('full'); $('lbFit').textContent = full ? 'Fit' : '100%'; };
+$('lbClose').onclick = closeLightbox; $('lbFit').onclick = toggleZoom; $('lbImg').onclick = toggleZoom;
+$('dLayoutView').onclick = () => openLightbox($('dLayout').src, $('dLayoutCap').textContent);
+$('dLayout').onclick = $('dLayoutView').onclick;
+$('dPreview').onclick = () => openLightbox($('dPreview').src, '3D preview');
+addEventListener('keydown', e => { if (e.key === 'Escape') { if (!$('lightbox').hidden) closeLightbox(); else closeDrawer(); } });
 
 show(!!token);
 if (token) load();

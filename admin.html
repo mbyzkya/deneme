@@ -34,7 +34,7 @@
   </section>
   <section class="card tablewrap">
     <table>
-      <thead><tr><th>Order</th><th>Date</th><th>Customer</th><th>Product</th><th>Qty</th><th>Status</th></tr></thead>
+      <thead><tr><th>Design</th><th>Order</th><th>Date</th><th>Customer</th><th>Product</th><th>Qty</th><th>Status</th></tr></thead>
       <tbody id="rows"></tbody>
     </table>
     <p class="hint" id="empty" hidden>No orders yet. Orders placed on the site appear here.</p>
@@ -47,9 +47,15 @@
     <h2 id="dId"></h2>
     <p class="hint" id="dMeta"></p>
     <div class="imgs">
-      <figure><img id="dPreview" alt="3D preview"><figcaption>3D preview</figcaption></figure>
-      <figure><img id="dLayout" alt="Print layout"><figcaption id="dLayoutCap"></figcaption><a id="dLayoutDl" class="btn" download>Download print file</a></figure>
+      <figure class="wide">
+        <img id="dLayout" alt="Print layout" class="zoomable">
+        <figcaption id="dLayoutCap"></figcaption>
+        <div class="row"><button type="button" id="dLayoutView">View full size</button><a id="dLayoutDl" class="btn" download>Download print file</a></div>
+      </figure>
+      <figure><img id="dPreview" alt="3D preview" class="zoomable"><figcaption>3D preview</figcaption></figure>
     </div>
+    <h4 id="dAssetsTitle">Uploaded images (original quality)</h4>
+    <div id="dAssets" class="assets"></div>
     <dl id="dInfo"></dl>
     <label>Status<select id="dStatus"></select></label>
     <label>Internal note<textarea id="dNote" rows="3" maxlength="1000"></textarea></label>
@@ -57,6 +63,11 @@
     <p class="hint" id="dMsg"></p>
   </div>
 </aside>
+
+<div id="lightbox" hidden>
+  <div class="lb-bar"><span id="lbCap"></span><button type="button" id="lbFit">100%</button><button type="button" id="lbClose">Close</button></div>
+  <div class="lb-scroll"><img id="lbImg" alt=""></div>
+</div>
 
 <dialog id="newDlg">
   <form id="newForm">
