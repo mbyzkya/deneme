@@ -1,6 +1,5 @@
 import * as THREE from 'three';
 import { OrbitControls } from './vendor/OrbitControls.js';
-
 /* ---------- i18n ---------- */
 const I18N = {
   en: { catDrink:'Mugs & Cups', catCan:'Cans', catAll:'All models', aFront:'Front', aRight:'Right', aBack:'Back', aLeft:'Left', aTop:'Top', aCustom:'Custom…',
@@ -458,3 +457,4 @@ selectModel(state.model, false);
 $('cBg').value = colors.bg;
 addText('Lathe Lab');
 resize();
+window.__llStarted = true; // index.html shows a help message when this never gets set

@@ -77,3 +77,5 @@ dialog form,dialog>div{display:flex;flex-direction:column;gap:10px}
 dialog label{display:flex;flex-direction:column;gap:4px;color:var(--mut);font-size:12px}
 dialog .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 dialog .big{font-size:32px;font-weight:800;color:var(--a);letter-spacing:1px}
+#bootErr{margin:20px;padding:14px 16px;border:1px solid #ff5c7a;border-radius:var(--r);background:#2a1019;color:#ffd0d8}
+#bootErr code{background:#0006;padding:1px 6px;border-radius:6px}

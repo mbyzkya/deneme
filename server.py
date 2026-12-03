@@ -18,6 +18,8 @@ DATA = os.path.join(ROOT, 'data')
 DESIGNS = os.path.join(DATA, 'designs')
 ORDERS_FILE = os.path.join(DATA, 'orders.json')
 STATIC_EXT = {'.html', '.css', '.js', '.png', '.ico', '.svg'}
+MIME = {'.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
+        '.png': 'image/png', '.ico': 'image/x-icon', '.svg': 'image/svg+xml'}
 STATUSES = ['new', 'confirmed', 'production', 'shipped', 'delivered', 'cancelled']
 MAX_BODY = 90 * 1024 * 1024
 LOCK = threading.Lock()
@@ -230,8 +232,11 @@ class Handler(BaseHTTPRequestHandler):
               and top != 'data' and os.path.splitext(fp)[1].lower() in STATIC_EXT and not any(p.startswith('.') for p in rel.split(os.sep)))
         if not ok:
             return self.err(404, 'not found')
+        ext = os.path.splitext(fp)[1].lower()
+        # Fixed types: on some Windows PCs the registry maps .js to text/plain, which makes browsers refuse ES modules.
+        ctype = MIME.get(ext) or mimetypes.guess_type(fp)[0] or 'application/octet-stream'
         with open(fp, 'rb') as f:
-            self.send(200, f.read(), mimetypes.guess_type(fp)[0] or 'application/octet-stream')
+            self.send(200, f.read(), ctype)
 
     def do_POST(self):
         u = urlparse(self.path)

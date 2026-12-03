@@ -128,6 +128,17 @@
 <section class="legal" id="terms"><h2>Terms of use</h2><p>Lathe Lab runs entirely in your browser. Images you add are never uploaded; they stay on your device. You are responsible for having the rights to any artwork you use. The tool is provided as is, without warranty.</p><a href="#">Close</a></section>
 <section class="legal" id="privacy"><h2>Privacy</h2><p>We do not collect, store or transmit your designs or uploaded files. Share links only contain model and color settings, never your images.</p><a href="#">Close</a></section>
 
+<div id="bootErr" hidden>
+  <b>The studio could not start.</b>
+  Open this page through the server (<code>python3 server.py</code>, then http://127.0.0.1:8000), not by double-clicking the file,
+  and turn off the browser's automatic translation. Press F12 and open Console to see the exact error.
+</div>
+<script>
+window.addEventListener('error', function (e) {
+  var b = document.getElementById('bootErr'); b.hidden = false;
+  b.appendChild(document.createTextNode(' Error: ' + (e.message || 'script error')));
+});
+setTimeout(function () { if (!window.__llStarted) document.getElementById('bootErr').hidden = false; }, 3000);</script>
 <script type="module" src="app.js"></script>
 </body>
 </html>
