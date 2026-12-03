@@ -24,7 +24,7 @@ def real2vt(t):
         elif t > a: return acc + t - a
         else: return acc
     return acc
-ends_c = [segs[-1][1] if i == len(S) - 1 else b for i, (a, b) in enumerate(segs)]
+ends_c = [b for a, b in segs]
 # cümle sonlarını duraklamalara oturt (DP)
 cum = list(itertools.accumulate(chars))
 exp = [vt2real(V * c / tot) for c in cum]

@@ -1,0 +1,512 @@
+{
+ "audio": "audio/b4.mp3",
+ "header": {
+  "badge": "BÖLÜM 4",
+  "title": "Bir Gencin İş Arama Mücadelesi",
+  "w": 270
+ },
+ "sentences": [
+  "Günlerden bir gün beklediği telefon sonunda geldi.",
+  "Bir şirket, Ege'yi iş görüşmesine davet etmişti.",
+  "Heyecanlandı.",
+  "Güzelce hazırlandı ve erkenden yola çıktı.",
+  "İçeri girdiğinde kendisini tanıttı.",
+  "Eğitiminden, yaptığı tasarımlardan ve kullanabildiği programlardan bahsetti.",
+  "Her şey güzel gidiyor gibiydi.",
+  "Derken beklediği soru geldi.",
+  "Daha önce nerelerde çalışmıştı?",
+  "Ege dürüstçe cevap verdi.",
+  "Henüz profesyonel bir iş deneyimi olmadığını söyledi.",
+  "İşveren kısa bir değerlendirmeden sonra kararını açıkladı.",
+  "Şirket, daha deneyimli bir adayla ilerlemek istiyordu.",
+  "Ege yine aynı cümleyi duymuştu.",
+  "Tecrübe eksikliği..."
+ ],
+ "emphasis": {
+  "telefon": "#ffd400",
+  "heyecanlandı": "#ffd400",
+  "soru": "#ff3b4e",
+  "nerelerde": "#ffd400",
+  "deneyimi": "#ff3b4e",
+  "deneyimli": "#ff3b4e",
+  "cümleyi": "#ff3b4e",
+  "tecrübe": "#ff3b4e",
+  "eksikliği": "#ff3b4e"
+ },
+ "scenes": [
+  {
+   "from": 0,
+   "bg": "stage",
+   "cam": {
+    "z0": 1,
+    "z1": 1.06
+   },
+   "chars": [],
+   "props": [
+    {
+     "type": "phone",
+     "x": 540,
+     "y": 900,
+     "s": 1.6,
+     "t0": 0.1,
+     "ring": true
+    },
+    {
+     "type": "pill",
+     "b": "GELEN ARAMA",
+     "c": "#2fb457",
+     "t0": 0.3
+    }
+   ]
+  },
+  {
+   "from": 1,
+   "bg": "dark2",
+   "cam": {
+    "z0": 1,
+    "z1": 1.04
+   },
+   "chars": [],
+   "props": [
+    {
+     "type": "chat",
+     "x": 540,
+     "y": 900,
+     "s": 1.0,
+     "t0": 0.1,
+     "time": "11:05",
+     "title": "Görüşme Daveti",
+     "sub": "E-posta",
+     "icon": "✉",
+     "msgs": [
+      {
+       "f": "in",
+       "t": "Merhaba Ege, portfolyonu inceledik. Seni görüşmeye bekliyoruz.",
+       "who": "İNSAN KAYNAKLARI",
+       "wc": "#3bceac",
+       "time": "11:05"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": 2,
+   "bg": "workspace",
+   "tod": "day",
+   "fg": "desk",
+   "screenGlow": "#ffffff",
+   "cam": {
+    "z0": 1.45,
+    "z1": 1.55,
+    "y0": -180,
+    "y1": -185
+   },
+   "chars": [
+    {
+     "id": "ege",
+     "x": 540,
+     "y": 1010,
+     "s": 1.25,
+     "emo": "surprised"
+    }
+   ],
+   "props": [
+    {
+     "type": "sparkle",
+     "n": 12,
+     "front": true
+    }
+   ]
+  },
+  {
+   "from": 3,
+   "bg": "street",
+   "tod": "day",
+   "cam": {
+    "z0": 1,
+    "z1": 1.1
+   },
+   "chars": [
+    {
+     "id": "ege",
+     "x": 540,
+     "y": 900,
+     "s": 1.7,
+     "emo": "hope",
+     "look": 6
+    }
+   ],
+   "props": [
+    {
+     "type": "pill",
+     "b": "GÖRÜŞME GÜNÜ",
+     "c": "#3a5bd9",
+     "t0": 0.2
+    }
+   ]
+  },
+  {
+   "from": 4,
+   "bg": "interview",
+   "fg": "officedesk",
+   "cam": {
+    "z0": 1,
+    "z1": 1.08
+   },
+   "chars": [
+    {
+     "id": "ege",
+     "x": 270,
+     "y": 1040,
+     "s": 0.9,
+     "emo": "hope"
+    },
+    {
+     "id": "isveren",
+     "x": 810,
+     "y": 1040,
+     "s": 0.9,
+     "emo": "neutral"
+    }
+   ]
+  },
+  {
+   "from": 5,
+   "bg": "interview",
+   "fg": "officedesk",
+   "cam": {
+    "z0": 1.45,
+    "z1": 1.55,
+    "y0": -180,
+    "y1": -185
+   },
+   "chars": [
+    {
+     "id": "ege",
+     "x": 540,
+     "y": 1010,
+     "s": 1.25,
+     "emo": "hope",
+     "look": -4
+    }
+   ]
+  },
+  {
+   "from": 5,
+   "word": "tasarımlardan",
+   "bg": "stage",
+   "cam": {
+    "z0": 1,
+    "z1": 1.04
+   },
+   "chars": [],
+   "props": [
+    {
+     "type": "laptop",
+     "x": 540,
+     "y": 880,
+     "s": 1.35,
+     "t0": 0.1,
+     "content": "portfolio"
+    },
+    {
+     "type": "pill",
+     "b": "TASARIMLARI",
+     "c": "#2f9e8f",
+     "t0": 0.3
+    }
+   ]
+  },
+  {
+   "from": 5,
+   "word": "programlardan",
+   "bg": "interview",
+   "fg": "officedesk",
+   "cam": {
+    "z0": 1.45,
+    "z1": 1.55,
+    "y0": -180,
+    "y1": -185
+   },
+   "chars": [
+    {
+     "id": "ege",
+     "x": 540,
+     "y": 1010,
+     "s": 1.25,
+     "emo": "hope",
+     "look": 4
+    }
+   ],
+   "props": [
+    {
+     "type": "pill",
+     "b": "PROGRAMLAR",
+     "c": "#3a5bd9",
+     "t0": 0.1
+    }
+   ]
+  },
+  {
+   "from": 6,
+   "bg": "interview",
+   "fg": "officedesk",
+   "cam": {
+    "z0": 1.06,
+    "z1": 1
+   },
+   "chars": [
+    {
+     "id": "ege",
+     "x": 270,
+     "y": 1040,
+     "s": 0.9,
+     "emo": "happy"
+    },
+    {
+     "id": "isveren",
+     "x": 810,
+     "y": 1040,
+     "s": 0.9,
+     "emo": "happy"
+    }
+   ]
+  },
+  {
+   "from": 7,
+   "bg": "interview",
+   "fg": "officedesk",
+   "mood": [
+    "#10182a",
+    0.35
+   ],
+   "cam": {
+    "z0": 1.4,
+    "z1": 1.62,
+    "y0": -180,
+    "y1": -185
+   },
+   "chars": [
+    {
+     "id": "isveren",
+     "x": 540,
+     "y": 1010,
+     "s": 1.25,
+     "emo": "stern"
+    }
+   ],
+   "props": [
+    {
+     "type": "pill",
+     "b": "BEKLENEN SORU",
+     "c": "#ff3b4e",
+     "t0": 0.2
+    }
+   ]
+  },
+  {
+   "from": 8,
+   "bg": "interview",
+   "fg": "officedesk",
+   "mood": [
+    "#10182a",
+    0.35
+   ],
+   "cam": {
+    "z0": 1.62,
+    "z1": 1.7,
+    "y0": -180,
+    "y1": -185
+   },
+   "chars": [
+    {
+     "id": "isveren",
+     "x": 540,
+     "y": 1010,
+     "s": 1.25,
+     "emo": "neutral"
+    }
+   ],
+   "props": [
+    {
+     "type": "pill",
+     "b": "NERELERDE ÇALIŞTINIZ?",
+     "c": "#ffd400",
+     "w": 470,
+     "t0": 0.1
+    }
+   ]
+  },
+  {
+   "from": 9,
+   "bg": "interview",
+   "fg": "officedesk",
+   "cam": {
+    "z0": 1.45,
+    "z1": 1.52,
+    "y0": -180,
+    "y1": -185
+   },
+   "chars": [
+    {
+     "id": "ege",
+     "x": 540,
+     "y": 1010,
+     "s": 1.25,
+     "emo": "neutral",
+     "look": -5
+    }
+   ]
+  },
+  {
+   "from": 10,
+   "bg": "dark",
+   "cam": {
+    "z0": 1,
+    "z1": 1.05
+   },
+   "chars": [],
+   "props": [
+    {
+     "type": "info",
+     "x": 540,
+     "y": 860,
+     "w": 400,
+     "h": 130,
+     "label": "PROFESYONEL DENEYİM",
+     "text": "0 YIL",
+     "c": "#ff3b4e",
+     "size": 110,
+     "t0": 0.15
+    }
+   ]
+  },
+  {
+   "from": 11,
+   "bg": "interview",
+   "fg": "officedesk",
+   "mood": [
+    "#10182a",
+    0.3
+   ],
+   "cam": {
+    "z0": 1,
+    "z1": 1.08
+   },
+   "chars": [
+    {
+     "id": "ege",
+     "x": 270,
+     "y": 1040,
+     "s": 0.9,
+     "emo": "tired"
+    },
+    {
+     "id": "isveren",
+     "x": 810,
+     "y": 1040,
+     "s": 0.9,
+     "emo": "stern"
+    }
+   ]
+  },
+  {
+   "from": 12,
+   "bg": "stage",
+   "cam": {
+    "z0": 1,
+    "z1": 1.04
+   },
+   "chars": [],
+   "props": [
+    {
+     "type": "doc",
+     "x": 540,
+     "y": 900,
+     "s": 1.2,
+     "h": 300,
+     "title": "GÖRÜŞME NOTU",
+     "t0": 0.1,
+     "r": -3,
+     "lines": [
+      {
+       "k": "ADAY",
+       "t": "Ege"
+      },
+      {
+       "k": "EĞİTİM",
+       "t": "Uygun"
+      },
+      {
+       "k": "DENEYİM",
+       "t": "Yetersiz",
+       "hl": true,
+       "at": 0.5
+      }
+     ]
+    },
+    {
+     "type": "stamp",
+     "x": 700,
+     "y": 1230,
+     "c": "#e5484d",
+     "text": "OLUMSUZ",
+     "t0": 1.2,
+     "s": 0.8,
+     "front": true
+    }
+   ]
+  },
+  {
+   "from": 13,
+   "bg": "interview",
+   "fg": "officedesk",
+   "mood": [
+    "#000",
+    0.35
+   ],
+   "cam": {
+    "z0": 1.4,
+    "z1": 1.55,
+    "y0": -180,
+    "y1": -185
+   },
+   "chars": [
+    {
+     "id": "ege",
+     "x": 540,
+     "y": 1010,
+     "s": 1.25,
+     "emo": "sad",
+     "eyebags": true
+    }
+   ]
+  },
+  {
+   "from": 14,
+   "bg": "dark",
+   "chars": [],
+   "props": [
+    {
+     "type": "text",
+     "x": 540,
+     "y": 820,
+     "size": 150,
+     "c": "#ff3b4e",
+     "text": "TECRÜBE",
+     "t0": 0.1
+    },
+    {
+     "type": "text",
+     "x": 540,
+     "y": 980,
+     "size": 130,
+     "c": "#ff3b4e",
+     "text": "EKSİKLİĞİ",
+     "t0": 0.5
+    }
+   ]
+  }
+ ]
+}

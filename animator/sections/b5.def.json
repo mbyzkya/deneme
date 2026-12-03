@@ -1,0 +1,427 @@
+{
+ "audio": "audio/b5.mp3",
+ "header": {
+  "badge": "BÖLÜM 5",
+  "title": "Bir Gencin İş Arama Mücadelesi",
+  "w": 270
+ },
+ "sentences": [
+  "Eve döndüğünde yorgundu.",
+  "Günlerdir devam eden iş arama süreci onu hem zihinsel hem de duygusal olarak yıpratmıştı.",
+  "Akşam yemeğinde ailesinden biri ona sordu.",
+  "İşlerden bir haber var mıydı?",
+  "Ege her zamanki cevabını verdi.",
+  "Henüz yoktu.",
+  "Ama aramaya devam ediyordu.",
+  "Oysa içinde anlatamadığı birçok şey vardı.",
+  "Gelecek kaygısı, maddi sıkıntılar, kendi parasını kazanma isteği ve ailesine yük olmama düşüncesi...",
+  "Bir yandan iş arıyor, diğer yandan hayatın masraflarıyla mücadele ediyordu.",
+  "Mezuniyetle birlikte her şeyin kolaylaşacağını düşünmüştü.",
+  "Ama gerçek hayat, hiç de hayal ettiği gibi başlamamıştı."
+ ],
+ "emphasis": {
+  "yorgundu": "#ffd400",
+  "yıpratmıştı": "#ff3b4e",
+  "henüz": "#ffd400",
+  "yoktu": "#ffd400",
+  "anlatamadığı": "#ffd400",
+  "kaygısı": "#ff3b4e",
+  "sıkıntılar": "#ff3b4e",
+  "yük": "#ff3b4e",
+  "masraflarıyla": "#ff3b4e",
+  "kolaylaşacağını": "#ffd400",
+  "başlamamıştı": "#ff3b4e"
+ },
+ "scenes": [
+  {
+   "from": 0,
+   "bg": "street",
+   "tod": "dusk",
+   "cam": {
+    "z0": 1,
+    "z1": 1.08
+   },
+   "chars": [
+    {
+     "id": "ege",
+     "x": 540,
+     "y": 900,
+     "s": 1.7,
+     "emo": "tired",
+     "eyebags": true
+    }
+   ]
+  },
+  {
+   "from": 1,
+   "bg": "dark2",
+   "cam": {
+    "z0": 1.35,
+    "z1": 1.5,
+    "y0": -150,
+    "y1": -160
+   },
+   "chars": [
+    {
+     "id": "ege",
+     "x": 540,
+     "y": 1010,
+     "s": 1.25,
+     "emo": "tired",
+     "glow": "#8fb8ff",
+     "eyebags": true
+    }
+   ],
+   "props": [
+    {
+     "type": "pill",
+     "b": "İŞ ARAMA SÜRECİ",
+     "c": "#a259ff",
+     "t0": 0.2
+    }
+   ]
+  },
+  {
+   "from": 2,
+   "bg": "dining",
+   "fg": "diningtable",
+   "cam": {
+    "z0": 1,
+    "z1": 1.08
+   },
+   "chars": [
+    {
+     "id": "baba",
+     "x": 175,
+     "y": 1070,
+     "s": 0.68,
+     "emo": "neutral"
+    },
+    {
+     "id": "ege",
+     "x": 540,
+     "y": 1070,
+     "s": 0.68,
+     "emo": "tired"
+    },
+    {
+     "id": "anne",
+     "x": 905,
+     "y": 1070,
+     "s": 0.68,
+     "emo": "hope"
+    }
+   ]
+  },
+  {
+   "from": 3,
+   "bg": "dining",
+   "fg": "diningtable",
+   "cam": {
+    "z0": 1.4,
+    "z1": 1.5,
+    "y0": -180,
+    "y1": -185
+   },
+   "chars": [
+    {
+     "id": "anne",
+     "x": 540,
+     "y": 1010,
+     "s": 1.25,
+     "emo": "thinking"
+    }
+   ]
+  },
+  {
+   "from": 4,
+   "bg": "dining",
+   "fg": "diningtable",
+   "cam": {
+    "z0": 1.4,
+    "z1": 1.5,
+    "y0": -180,
+    "y1": -185
+   },
+   "chars": [
+    {
+     "id": "ege",
+     "x": 540,
+     "y": 1010,
+     "s": 1.25,
+     "emo": "tired",
+     "eyebags": true
+    }
+   ]
+  },
+  {
+   "from": 5,
+   "bg": "dining",
+   "fg": "diningtable",
+   "cam": {
+    "z0": 1.5,
+    "z1": 1.58,
+    "y0": -180,
+    "y1": -185
+   },
+   "chars": [
+    {
+     "id": "ege",
+     "x": 540,
+     "y": 1010,
+     "s": 1.25,
+     "emo": "sad",
+     "eyebags": true
+    }
+   ]
+  },
+  {
+   "from": 6,
+   "bg": "dining",
+   "fg": "diningtable",
+   "cam": {
+    "z0": 1.5,
+    "z1": 1.55,
+    "y0": -180,
+    "y1": -185
+   },
+   "chars": [
+    {
+     "id": "ege",
+     "x": 540,
+     "y": 1010,
+     "s": 1.25,
+     "emo": "determined"
+    }
+   ]
+  },
+  {
+   "from": 7,
+   "bg": "workspace",
+   "tod": "night",
+   "fg": "desk",
+   "screenGlow": "#8fb8ff",
+   "mood": [
+    "#000",
+    0.25
+   ],
+   "cam": {
+    "z0": 1.45,
+    "z1": 1.58,
+    "y0": -180,
+    "y1": -185
+   },
+   "chars": [
+    {
+     "id": "ege",
+     "x": 540,
+     "y": 1010,
+     "s": 1.25,
+     "emo": "thinking",
+     "look": -6,
+     "glow": "#8fb8ff",
+     "eyebags": true
+    }
+   ]
+  },
+  {
+   "from": 8,
+   "bg": "dark",
+   "chars": [],
+   "props": [
+    {
+     "type": "info",
+     "x": 540,
+     "y": 860,
+     "w": 440,
+     "h": 130,
+     "label": "İÇİNDEKİ YÜK",
+     "text": "GELECEK KAYGISI",
+     "c": "#ff3b4e",
+     "size": 64,
+     "aw": [
+      8,
+      "gelecek"
+     ],
+     "uw": [
+      8,
+      "maddi"
+     ]
+    },
+    {
+     "type": "info",
+     "x": 540,
+     "y": 860,
+     "w": 440,
+     "h": 130,
+     "label": "İÇİNDEKİ YÜK",
+     "text": "MADDİ SIKINTI",
+     "c": "#ff9f43",
+     "size": 64,
+     "aw": [
+      8,
+      "maddi"
+     ],
+     "uw": [
+      8,
+      "kendi"
+     ]
+    },
+    {
+     "type": "info",
+     "x": 540,
+     "y": 860,
+     "w": 440,
+     "h": 130,
+     "label": "İÇİNDEKİ YÜK",
+     "text": "KENDİ PARASI",
+     "c": "#ffd400",
+     "size": 64,
+     "aw": [
+      8,
+      "kendi"
+     ],
+     "uw": [
+      8,
+      "ailesine"
+     ]
+    },
+    {
+     "type": "info",
+     "x": 540,
+     "y": 860,
+     "w": 440,
+     "h": 130,
+     "label": "İÇİNDEKİ YÜK",
+     "text": "AİLEYE YÜK OLMAMAK",
+     "c": "#a259ff",
+     "size": 52,
+     "aw": [
+      8,
+      "ailesine"
+     ]
+    }
+   ]
+  },
+  {
+   "from": 9,
+   "bg": "workspace",
+   "tod": "night",
+   "fg": "desk",
+   "screenGlow": "#8fb8ff",
+   "typing": true,
+   "cam": {
+    "z0": 1,
+    "z1": 1.1
+   },
+   "chars": [
+    {
+     "id": "ege",
+     "x": 540,
+     "y": 1010,
+     "s": 1.25,
+     "emo": "tired",
+     "glow": "#8fb8ff",
+     "eyebags": true
+    }
+   ]
+  },
+  {
+   "from": 9,
+   "word": "masraflarıyla",
+   "bg": "stage",
+   "cam": {
+    "z0": 1,
+    "z1": 1.05
+   },
+   "chars": [],
+   "props": [
+    {
+     "type": "doc",
+     "x": 540,
+     "y": 900,
+     "s": 1.2,
+     "h": 300,
+     "title": "MASRAFLAR",
+     "t0": 0.1,
+     "r": -3,
+     "lines": [
+      {
+       "k": "HER AY",
+       "t": "Faturalar"
+      },
+      {
+       "k": "HER GÜN",
+       "t": "Ulaşım",
+       "hl": true,
+       "at": 0.4
+      },
+      {
+       "k": "HER GÜN",
+       "t": "Yemek",
+       "hl": true,
+       "at": 0.8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": 10,
+   "bg": "stage",
+   "mood": [
+    "#caa66a",
+    0.2
+   ],
+   "cam": {
+    "z0": 1.05,
+    "z1": 1
+   },
+   "chars": [
+    {
+     "id": "ege",
+     "x": 540,
+     "y": 860,
+     "s": 1.7,
+     "emo": "happy",
+     "cap": true
+    }
+   ],
+   "props": [
+    {
+     "type": "confetti",
+     "t0": 0.1,
+     "front": true
+    }
+   ]
+  },
+  {
+   "from": 11,
+   "bg": "workspace",
+   "tod": "night",
+   "fg": "desk",
+   "screenGlow": "#8fb8ff",
+   "mood": [
+    "#000",
+    0.35
+   ],
+   "cam": {
+    "z0": 1.3,
+    "z1": 1.6,
+    "y0": -130,
+    "y1": -180
+   },
+   "chars": [
+    {
+     "id": "ege",
+     "x": 540,
+     "y": 1010,
+     "s": 1.25,
+     "emo": "sad",
+     "glow": "#8fb8ff",
+     "eyebags": true
+    }
+   ]
+  }
+ ]
+}

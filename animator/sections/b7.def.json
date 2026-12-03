@@ -1,0 +1,401 @@
+{
+ "audio": "audio/b7.mp3",
+ "header": {
+  "badge": "BÖLÜM 7",
+  "title": "Bir Gencin İş Arama Mücadelesi",
+  "w": 270
+ },
+ "sentences": [
+  "Yeni bir sabah...",
+  "Ege yine bilgisayarının başındaydı.",
+  "Telefonuna bir bildirim geldi.",
+  "Bir şirket, portfolyosunu beğenmiş ve kendisiyle görüşmek istiyordu.",
+  "Yüzünde küçük bir tebessüm oluştu.",
+  "Belki bu görüşme de istediği gibi geçmeyecekti.",
+  "Belki önünde hâlâ aşması gereken birçok engel vardı.",
+  "Ama artık biliyordu.",
+  "Bir insanın değeri, aldığı ret cevaplarıyla ölçülmez.",
+  "Çünkü her büyük başarı, bir zamanlar küçük bir umutla başlamıştır.",
+  "Bu, Ege'nin hikâyesiydi.",
+  "Ama aslında binlerce gencin hikâyesiydi.",
+  "Her genç, bir fırsatı hak eder."
+ ],
+ "emphasis": {
+  "sabah": "#ffd400",
+  "bildirim": "#ffd400",
+  "beğenmiş": "#3bceac",
+  "tebessüm": "#ffd400",
+  "engel": "#ff3b4e",
+  "biliyordu": "#ffd400",
+  "değeri": "#ffd400",
+  "ölçülmez": "#ffd400",
+  "umutla": "#ffd400",
+  "binlerce": "#ffd400",
+  "fırsatı": "#ffd400",
+  "hak": "#ffd400",
+  "eder": "#ffd400"
+ },
+ "scenes": [
+  {
+   "from": 0,
+   "bg": "workspace",
+   "tod": "day",
+   "fg": "desk",
+   "screenGlow": "#ffffff",
+   "cam": {
+    "z0": 1,
+    "z1": 1.08
+   },
+   "chars": [
+    {
+     "id": "ege",
+     "x": 540,
+     "y": 1010,
+     "s": 1.25,
+     "emo": "neutral",
+     "look": 6
+    }
+   ],
+   "props": [
+    {
+     "type": "pill",
+     "b": "YENİ BİR SABAH",
+     "c": "#ffd400",
+     "t0": 0.2
+    }
+   ]
+  },
+  {
+   "from": 1,
+   "bg": "workspace",
+   "tod": "day",
+   "fg": "desk",
+   "screenGlow": "#ffffff",
+   "typing": true,
+   "cam": {
+    "z0": 1.04,
+    "z1": 1.12
+   },
+   "chars": [
+    {
+     "id": "ege",
+     "x": 540,
+     "y": 1010,
+     "s": 1.25,
+     "emo": "hope"
+    }
+   ]
+  },
+  {
+   "from": 2,
+   "bg": "stage",
+   "cam": {
+    "z0": 1,
+    "z1": 1.05
+   },
+   "chars": [],
+   "props": [
+    {
+     "type": "phone",
+     "x": 540,
+     "y": 900,
+     "s": 1.7,
+     "t0": 0.1,
+     "msg": [
+      "Yeni E-posta",
+      "Görüşme Daveti"
+     ]
+    },
+    {
+     "type": "pill",
+     "b": "YENİ BİLDİRİM",
+     "c": "#3a5bd9",
+     "t0": 0.3
+    }
+   ]
+  },
+  {
+   "from": 3,
+   "bg": "dark2",
+   "cam": {
+    "z0": 1,
+    "z1": 1.04
+   },
+   "chars": [],
+   "props": [
+    {
+     "type": "chat",
+     "x": 540,
+     "y": 900,
+     "s": 1.0,
+     "t0": 0.1,
+     "time": "09:41",
+     "title": "Yeni Şirket",
+     "sub": "E-posta",
+     "icon": "✉",
+     "msgs": [
+      {
+       "f": "in",
+       "t": "Portfolyonu çok beğendik.",
+       "who": "İNSAN KAYNAKLARI",
+       "wc": "#3bceac",
+       "aw": [
+        3,
+        "portfolyosunu"
+       ],
+       "time": "09:41"
+      },
+      {
+       "f": "in",
+       "t": "Seninle görüşmek istiyoruz.",
+       "who": "İNSAN KAYNAKLARI",
+       "wc": "#3bceac",
+       "aw": [
+        3,
+        "kendisiyle"
+       ],
+       "time": "09:41"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": 4,
+   "bg": "workspace",
+   "tod": "day",
+   "fg": "desk",
+   "screenGlow": "#ffffff",
+   "cam": {
+    "z0": 1.45,
+    "z1": 1.55,
+    "y0": -180,
+    "y1": -185
+   },
+   "chars": [
+    {
+     "id": "ege",
+     "x": 540,
+     "y": 1010,
+     "s": 1.25,
+     "emo": "happy"
+    }
+   ],
+   "props": [
+    {
+     "type": "sparkle",
+     "n": 16,
+     "front": true
+    }
+   ]
+  },
+  {
+   "from": 5,
+   "bg": "workspace",
+   "tod": "day",
+   "fg": "desk",
+   "screenGlow": "#ffffff",
+   "cam": {
+    "z0": 1.5,
+    "z1": 1.45,
+    "y0": -180,
+    "y1": -185
+   },
+   "chars": [
+    {
+     "id": "ege",
+     "x": 540,
+     "y": 1010,
+     "s": 1.25,
+     "emo": "thinking",
+     "look": -6
+    }
+   ]
+  },
+  {
+   "from": 6,
+   "bg": "dark",
+   "cam": {
+    "z0": 1,
+    "z1": 1.05
+   },
+   "chars": [],
+   "props": [
+    {
+     "type": "doors",
+     "t0": 0.1
+    }
+   ]
+  },
+  {
+   "from": 7,
+   "bg": "workspace",
+   "tod": "day",
+   "fg": "desk",
+   "screenGlow": "#ffffff",
+   "cam": {
+    "z0": 1.45,
+    "z1": 1.62,
+    "y0": -180,
+    "y1": -185
+   },
+   "chars": [
+    {
+     "id": "ege",
+     "x": 540,
+     "y": 1010,
+     "s": 1.25,
+     "emo": "determined"
+    }
+   ]
+  },
+  {
+   "from": 8,
+   "bg": "dark",
+   "chars": [],
+   "props": [
+    {
+     "type": "text",
+     "x": 540,
+     "y": 760,
+     "size": 96,
+     "c": "#ffd400",
+     "text": "İNSANIN DEĞERİ",
+     "t0": 0.1
+    },
+    {
+     "type": "text",
+     "x": 540,
+     "y": 920,
+     "size": 84,
+     "c": "#fff",
+     "text": "RET CEVAPLARIYLA",
+     "t0": 0.1,
+     "aw": [
+      8,
+      "aldığı"
+     ]
+    },
+    {
+     "type": "text",
+     "x": 540,
+     "y": 1040,
+     "size": 100,
+     "c": "#ff3b4e",
+     "text": "ÖLÇÜLMEZ",
+     "aw": [
+      8,
+      "ölçülmez"
+     ]
+    }
+   ]
+  },
+  {
+   "from": 9,
+   "bg": "street",
+   "tod": "dusk",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.14
+   },
+   "chars": [
+    {
+     "id": "ege",
+     "x": 540,
+     "y": 900,
+     "s": 1.8,
+     "emo": "hope",
+     "lookY": -6
+    }
+   ],
+   "props": [
+    {
+     "type": "sparkle",
+     "n": 18,
+     "front": true
+    }
+   ]
+  },
+  {
+   "from": 10,
+   "bg": "workspace",
+   "tod": "day",
+   "fg": "desk",
+   "screenGlow": "#ffffff",
+   "typing": true,
+   "cam": {
+    "z0": 1,
+    "z1": 1.1
+   },
+   "chars": [
+    {
+     "id": "ege",
+     "x": 540,
+     "y": 1010,
+     "s": 1.25,
+     "emo": "happy"
+    }
+   ]
+  },
+  {
+   "from": 11,
+   "bg": "stage",
+   "cam": {
+    "z0": 1,
+    "z1": 1.06
+   },
+   "chars": [
+    {
+     "id": "ege",
+     "x": 190,
+     "y": 1040,
+     "s": 0.7,
+     "emo": "hope"
+    },
+    {
+     "id": "zeynep",
+     "x": 540,
+     "y": 1040,
+     "s": 0.7,
+     "emo": "happy"
+    },
+    {
+     "id": "can",
+     "x": 890,
+     "y": 1040,
+     "s": 0.7,
+     "emo": "determined"
+    }
+   ],
+   "props": [
+    {
+     "type": "sparkle",
+     "n": 18,
+     "front": true
+    }
+   ]
+  },
+  {
+   "from": 12,
+   "bg": "dark",
+   "noCap": true,
+   "noHeader": true,
+   "chars": [],
+   "props": [
+    {
+     "type": "endcard",
+     "t0": 0.2,
+     "lines": [
+      {
+       "t": "Her genç,"
+      },
+      {
+       "t": "bir fırsatı hak eder.",
+       "c": "#ffd400"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

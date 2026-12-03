@@ -1,0 +1,522 @@
+{
+ "audio": "audio/b6.mp3",
+ "header": {
+  "badge": "BÖLÜM 6",
+  "title": "Bir Gencin İş Arama Mücadelesi",
+  "w": 270
+ },
+ "sentences": [
+  "O gece uzun süre düşündü.",
+  "Acaba yeterince iyi değil miydi?",
+  "Eksikleri mi vardı?",
+  "Yoksa sadece doğru fırsat henüz karşısına çıkmamış mıydı?",
+  "Bir süre sonra bilgisayarını yeniden açtı.",
+  "Ama bu kez iş ilanlarına bakmadı.",
+  "Kendi tasarımlarını yapmaya başladı.",
+  "Yeni bir logo hazırladı.",
+  "Bir afiş tasarladı.",
+  "Farklı projeler üzerinde çalıştı.",
+  "Eksik olduğu konuları araştırdı, yeni şeyler öğrendi ve portfolyosunu geliştirdi.",
+  "Çünkü artık bir şeyi anlamıştı.",
+  "Birilerinin ona fırsat vermesini beklerken kendisi de gelişmeye devam etmeliydi.",
+  "Henüz başaramamış olmak, başarısız olduğu anlamına gelmiyordu.",
+  "Ve o, henüz pes etmeye hazır değildi."
+ ],
+ "emphasis": {
+  "düşündü": "#ffd400",
+  "yeterince": "#ffd400",
+  "eksikleri": "#ffd400",
+  "fırsat": "#ffd400",
+  "bakmadı": "#ff3b4e",
+  "logo": "#ffd400",
+  "afiş": "#ffd400",
+  "araştırdı": "#3bceac",
+  "öğrendi": "#ffd400",
+  "geliştirdi": "#ff9f43",
+  "anlamıştı": "#ffd400",
+  "gelişmeye": "#3bceac",
+  "başarısız": "#ff3b4e",
+  "pes": "#ffd400",
+  "değildi": "#ffd400"
+ },
+ "scenes": [
+  {
+   "from": 0,
+   "bg": "workspace",
+   "tod": "night",
+   "fg": "desk",
+   "screenGlow": "#8fb8ff",
+   "cam": {
+    "z0": 1,
+    "z1": 1.08
+   },
+   "chars": [
+    {
+     "id": "ege",
+     "x": 540,
+     "y": 1010,
+     "s": 1.25,
+     "emo": "thinking",
+     "glow": "#8fb8ff",
+     "eyebags": true
+    }
+   ]
+  },
+  {
+   "from": 1,
+   "bg": "workspace",
+   "tod": "night",
+   "fg": "desk",
+   "screenGlow": "#8fb8ff",
+   "cam": {
+    "z0": 1.45,
+    "z1": 1.55,
+    "y0": -180,
+    "y1": -185
+   },
+   "chars": [
+    {
+     "id": "ege",
+     "x": 540,
+     "y": 1010,
+     "s": 1.25,
+     "emo": "thinking",
+     "look": -6,
+     "glow": "#8fb8ff",
+     "eyebags": true
+    }
+   ],
+   "props": [
+    {
+     "type": "pill",
+     "b": "YETERİNCE İYİ Mİ?",
+     "c": "#a259ff",
+     "w": 400,
+     "t0": 0.1
+    }
+   ]
+  },
+  {
+   "from": 2,
+   "bg": "workspace",
+   "tod": "night",
+   "fg": "desk",
+   "screenGlow": "#8fb8ff",
+   "cam": {
+    "z0": 1.55,
+    "z1": 1.62,
+    "y0": -180,
+    "y1": -185
+   },
+   "chars": [
+    {
+     "id": "ege",
+     "x": 540,
+     "y": 1010,
+     "s": 1.25,
+     "emo": "tired",
+     "glow": "#8fb8ff",
+     "eyebags": true
+    }
+   ],
+   "props": [
+    {
+     "type": "pill",
+     "b": "EKSİKLERİ Mİ VAR?",
+     "c": "#ff9f43",
+     "w": 400,
+     "t0": 0.1
+    }
+   ]
+  },
+  {
+   "from": 3,
+   "bg": "street",
+   "tod": "dusk",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.15
+   },
+   "chars": [
+    {
+     "id": "ege",
+     "x": 540,
+     "y": 900,
+     "s": 1.8,
+     "emo": "hope",
+     "lookY": -7
+    }
+   ],
+   "props": [
+    {
+     "type": "sparkle",
+     "n": 16,
+     "front": true
+    }
+   ]
+  },
+  {
+   "from": 4,
+   "bg": "workspace",
+   "tod": "night",
+   "fg": "desk",
+   "screenGlow": "#8fb8ff",
+   "typing": true,
+   "cam": {
+    "z0": 1,
+    "z1": 1.08
+   },
+   "chars": [
+    {
+     "id": "ege",
+     "x": 540,
+     "y": 1010,
+     "s": 1.25,
+     "emo": "neutral",
+     "glow": "#8fb8ff"
+    }
+   ]
+  },
+  {
+   "from": 5,
+   "bg": "stage",
+   "cam": {
+    "z0": 1,
+    "z1": 1.04
+   },
+   "chars": [],
+   "props": [
+    {
+     "type": "laptop",
+     "x": 540,
+     "y": 880,
+     "s": 1.35,
+     "t0": 0.1,
+     "content": "jobs"
+    },
+    {
+     "type": "pill",
+     "b": "BU KEZ İLANLAR DEĞİL",
+     "c": "#ff3b4e",
+     "w": 420,
+     "t0": 0.3
+    }
+   ]
+  },
+  {
+   "from": 6,
+   "bg": "workspace",
+   "tod": "night",
+   "fg": "desk",
+   "screenGlow": "#8fb8ff",
+   "typing": true,
+   "cam": {
+    "z0": 1,
+    "z1": 1.1
+   },
+   "chars": [
+    {
+     "id": "ege",
+     "x": 540,
+     "y": 1010,
+     "s": 1.25,
+     "emo": "determined",
+     "glow": "#8fb8ff"
+    }
+   ]
+  },
+  {
+   "from": 7,
+   "bg": "stage",
+   "cam": {
+    "z0": 1,
+    "z1": 1.04
+   },
+   "chars": [],
+   "props": [
+    {
+     "type": "laptop",
+     "x": 540,
+     "y": 880,
+     "s": 1.35,
+     "t0": 0.1,
+     "content": "logo"
+    },
+    {
+     "type": "pill",
+     "b": "YENİ LOGO",
+     "c": "#ffd400",
+     "t0": 0.3
+    }
+   ]
+  },
+  {
+   "from": 8,
+   "bg": "stage",
+   "cam": {
+    "z0": 1.03,
+    "z1": 1
+   },
+   "chars": [],
+   "props": [
+    {
+     "type": "laptop",
+     "x": 540,
+     "y": 880,
+     "s": 1.35,
+     "t0": 0.1,
+     "content": "poster"
+    },
+    {
+     "type": "pill",
+     "b": "AFİŞ",
+     "c": "#2f9e8f",
+     "t0": 0.3
+    }
+   ]
+  },
+  {
+   "from": 9,
+   "bg": "stage",
+   "cam": {
+    "z0": 1,
+    "z1": 1.04
+   },
+   "chars": [],
+   "props": [
+    {
+     "type": "laptop",
+     "x": 540,
+     "y": 880,
+     "s": 1.35,
+     "t0": 0.1,
+     "content": "portfolio"
+    },
+    {
+     "type": "pill",
+     "b": "FARKLI PROJELER",
+     "c": "#3a5bd9",
+     "t0": 0.3
+    }
+   ]
+  },
+  {
+   "from": 10,
+   "bg": "workspace",
+   "tod": "night",
+   "fg": "desk",
+   "screenGlow": "#8fb8ff",
+   "typing": true,
+   "cam": {
+    "z0": 1,
+    "z1": 1.1
+   },
+   "chars": [
+    {
+     "id": "ege",
+     "x": 540,
+     "y": 1010,
+     "s": 1.25,
+     "emo": "hope",
+     "glow": "#8fb8ff"
+    }
+   ],
+   "props": [
+    {
+     "type": "pill",
+     "b": "ARAŞTIRDI",
+     "c": "#3bceac",
+     "aw": [
+      10,
+      "araştırdı"
+     ],
+     "uw": [
+      10,
+      "öğrendi"
+     ]
+    },
+    {
+     "type": "pill",
+     "b": "ÖĞRENDİ",
+     "c": "#ffd400",
+     "aw": [
+      10,
+      "öğrendi"
+     ],
+     "uw": [
+      10,
+      "portfolyosunu"
+     ]
+    },
+    {
+     "type": "pill",
+     "b": "PORTFOLYOYU GELİŞTİRDİ",
+     "c": "#ff9f43",
+     "w": 420,
+     "aw": [
+      10,
+      "portfolyosunu"
+     ]
+    }
+   ]
+  },
+  {
+   "from": 11,
+   "bg": "workspace",
+   "tod": "night",
+   "fg": "desk",
+   "screenGlow": "#8fb8ff",
+   "cam": {
+    "z0": 1.45,
+    "z1": 1.55,
+    "y0": -180,
+    "y1": -185
+   },
+   "chars": [
+    {
+     "id": "ege",
+     "x": 540,
+     "y": 1010,
+     "s": 1.25,
+     "emo": "hope",
+     "glow": "#8fb8ff"
+    }
+   ],
+   "props": [
+    {
+     "type": "sparkle",
+     "n": 14,
+     "front": true
+    }
+   ]
+  },
+  {
+   "from": 12,
+   "bg": "workspace",
+   "tod": "night",
+   "fg": "desk",
+   "screenGlow": "#8fb8ff",
+   "cam": {
+    "z0": 1.5,
+    "z1": 1.4,
+    "y0": -180,
+    "y1": -185
+   },
+   "chars": [
+    {
+     "id": "ege",
+     "x": 540,
+     "y": 1010,
+     "s": 1.25,
+     "emo": "hope",
+     "glow": "#8fb8ff"
+    }
+   ]
+  },
+  {
+   "from": 12,
+   "word": "kendisi",
+   "bg": "dark",
+   "chars": [],
+   "props": [
+    {
+     "type": "info",
+     "x": 540,
+     "y": 860,
+     "w": 440,
+     "h": 130,
+     "label": "KENDİSİ DE",
+     "text": "GELİŞMEYE DEVAM",
+     "c": "#3bceac",
+     "size": 64,
+     "t0": 0.1
+    },
+    {
+     "type": "sparkle",
+     "n": 12,
+     "front": true
+    }
+   ]
+  },
+  {
+   "from": 13,
+   "bg": "dark",
+   "chars": [],
+   "props": [
+    {
+     "type": "text",
+     "x": 540,
+     "y": 640,
+     "size": 90,
+     "c": "#fff",
+     "text": "HENÜZ",
+     "t0": 0.1
+    },
+    {
+     "type": "text",
+     "x": 540,
+     "y": 750,
+     "size": 100,
+     "c": "#fff",
+     "text": "BAŞARAMAMAK",
+     "t0": 0.3
+    },
+    {
+     "type": "text",
+     "x": 540,
+     "y": 930,
+     "size": 90,
+     "c": "#ff3b4e",
+     "text": "BAŞARISIZLIK",
+     "aw": [
+      13,
+      "başarısız"
+     ]
+    },
+    {
+     "type": "text",
+     "x": 540,
+     "y": 1040,
+     "size": 100,
+     "c": "#ff3b4e",
+     "text": "DEĞİL",
+     "aw": [
+      13,
+      "anlamına"
+     ]
+    }
+   ]
+  },
+  {
+   "from": 14,
+   "bg": "workspace",
+   "tod": "night",
+   "fg": "desk",
+   "screenGlow": "#8fb8ff",
+   "cam": {
+    "z0": 1.5,
+    "z1": 1.65,
+    "y0": -170,
+    "y1": -185
+   },
+   "chars": [
+    {
+     "id": "ege",
+     "x": 540,
+     "y": 1010,
+     "s": 1.25,
+     "emo": "determined",
+     "glow": "#8fb8ff"
+    }
+   ],
+   "props": [
+    {
+     "type": "sparkle",
+     "n": 16,
+     "c": "#ffd400",
+     "front": true
+    }
+   ]
+  }
+ ]
+}
