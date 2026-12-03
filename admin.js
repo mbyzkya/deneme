@@ -75,10 +75,10 @@ function openOrder(id) {
   current = o; deleteArm = false; $('dDelete').textContent = 'Delete'; $('dMsg').textContent = '';
   $('dId').textContent = o.id;
   $('dMeta').textContent = `${fmt(o.createdAt)} · ${o.source === 'admin' ? 'created in admin' : 'placed on the site'}`;
-  const f = n => `/files/${n}?t=${encodeURIComponent(token)}`;
+  const f = n => window.llFileUrl ? window.llFileUrl(n) : `/files/${n}?t=${encodeURIComponent(token)}`;
   $('dPreview').hidden = !o.previewFile; if (o.previewFile) $('dPreview').src = f(o.previewFile);
   $('dLayout').hidden = !o.layoutFile; $('dLayoutDl').hidden = !o.layoutFile;
-  if (o.layoutFile) { $('dLayout').src = f(o.layoutFile); $('dLayoutDl').href = f(o.layoutFile) + '&dl=1'; }
+  if (o.layoutFile) { $('dLayout').src = f(o.layoutFile); $('dLayoutDl').href = window.llFileUrl ? f(o.layoutFile) : f(o.layoutFile) + '&dl=1'; }
   $('dLayoutCap').textContent = `Print file · ${o.printMM.w} × ${o.printMM.h} mm`;
   const rows = [['Customer', o.customer.name], ['Phone', o.customer.phone || '-'], ['Email', o.customer.email || '-'], ['Address', o.customer.address || '-'],
     ['Product', `${o.model.name} · ${o.model.ml} ml`], ['Quantity', o.qty], ['Print area', `${o.printMM.w} × ${o.printMM.h} mm`], ['Customer note', o.note || '-']];
