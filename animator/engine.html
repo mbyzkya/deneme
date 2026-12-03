@@ -4,8 +4,8 @@
 html,body{margin:0;background:#000;overflow:hidden}
 #stage{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:'Inter',sans-serif}
 svg{position:absolute;left:0;top:0}
-#cap{position:absolute;left:40px;right:40px;top:1330px;height:260px;display:flex;align-items:center;justify-content:center;text-align:center}
-#cap span{font-weight:900;font-size:92px;line-height:1.08;color:#fff;letter-spacing:-1px;word-spacing:.16em;
+#cap{position:absolute;left:60px;right:60px;top:1330px;height:200px;display:flex;align-items:center;justify-content:center;text-align:center}
+#cap span{font-weight:800;font-size:70px;line-height:1.1;color:#fff;letter-spacing:-1px;word-spacing:.16em;
  -webkit-text-stroke:0;text-shadow:0 0 0 #000,4px 4px 0 #000,-4px 4px 0 #000,4px -4px 0 #000,-4px -4px 0 #000,0 6px 14px rgba(0,0,0,.55);text-transform:none}
 #cap b{color:#ffd400}
 </style></head>
@@ -33,6 +33,7 @@ function speakingNow(id,t){return mouthOpen(id,t)>0.02}
 const CH={
  ege:{skin:'#f1c9a5',skinD:'#d9a77f',hair:'#2a1f1c',shirt:'#2f9e8f',shirtD:'#237d71',tag:'EGE',tagC:'#ffb020',brow:'#2a1f1c',iris:'#4a3426'},
  isveren:{skin:'#e8b98f',skinD:'#cf9a6f',hair:'#5b5b63',shirt:'#23304f',shirtD:'#18223a',tag:'İŞVEREN',tagC:'#e5484d',brow:'#4b4b52',iris:'#3a2c22',beard:true,suit:true},
+ anlatici:{skin:'#e9bf98',skinD:'#cf9e76',hair:'#2d2623',shirt:'#5b6275',shirtD:'#454b5c',tag:'ANLATICI',tagC:'#a259ff',brow:'#2d2623',iris:'#3e2f26',hoodie:true,spiky:true},
  baba:{skin:'#e3b48a',skinD:'#c99870',hair:'#6d6d73',shirt:'#8a5a3b',shirtD:'#6e472e',tag:'BABA',tagC:'#7ac74f',brow:'#55555b',iris:'#3a2c22',mustache:true},
  anne:{skin:'#f0c4a0',skinD:'#d8a37c',hair:'#4a2c21',shirt:'#b4547a',shirtD:'#95415f',tag:'ANNE',tagC:'#7ac74f',brow:'#3a231b',iris:'#4a3426',longhair:true},
 };
@@ -97,6 +98,9 @@ function character(id,o,t){
       <path d="M -70,228 Q 0,300 70,228 L 95,245 Q 0,340 -95,245 Z" fill="${c.shirtD}"/>
       <path d="M -300,420 C -300,300 -230,250 -90,235 L -40,420 Z" fill="${c.shirtD}" opacity=".25"/>`;
   }
+  if(c.hoodie){body=`<path d="M -310,420 C -310,300 -240,250 -90,235 L 90,235 C 240,250 310,300 310,420 L 310,1300 L -310,1300 Z" fill="${c.shirt}"/><path d="M -95,238 L 0,385 L 95,238 Z" fill="${c.shirtD}"/><path d="M -62,240 L 0,330 L 62,240 Z" fill="#e9edf5"/><rect x="-82" y="330" width="9" height="150" rx="4" fill="#e9edf5"/><rect x="73" y="330" width="9" height="150" rx="4" fill="#e9edf5"/>`}
+  if(c.spiky){hairFront=`<path d="M -150,-60 C -158,-170 -125,-195 -92,-198 L -84,-246 L -52,-208 L -28,-262 L 2,-210 L 32,-264 L 58,-208 L 92,-244 L 100,-196 C 142,-190 160,-150 150,-60 C 132,-115 100,-140 20,-150 C -50,-145 -120,-125 -150,-60 Z" fill="${c.hair}"/>`}
+  const bags=o.eyebags?`<path d="M -96,${eyeY+18} Q -62,${eyeY+42} -28,${eyeY+18} Q -62,${eyeY+30} -96,${eyeY+18} Z" fill="#a5685d" opacity=".6"/><path d="M 28,${eyeY+18} Q 62,${eyeY+42} 96,${eyeY+18} Q 62,${eyeY+30} 28,${eyeY+18} Z" fill="#a5685d" opacity=".6"/>`:'';
   return `<g transform="translate(${o.x},${o.y+bob}) scale(${o.s}) rotate(${tilt+(o.rot||0)})">
     <defs><clipPath id="ecl"><ellipse cx="0" cy="0" rx="31" ry="${ey}"/></clipPath></defs>
     ${hairBack}
@@ -108,7 +112,7 @@ function character(id,o,t){
     ${beard}
     <ellipse cx="-88" cy="42" rx="30" ry="17" fill="#ff8f85" opacity=".45"/><ellipse cx="88" cy="42" rx="30" ry="17" fill="#ff8f85" opacity=".45"/>
     ${hairFront}
-    ${eye(-1)}${eye(1)}${brow(-1)}${brow(1)}
+    ${bags}${eye(-1)}${eye(1)}${brow(-1)}${brow(1)}
     <path d="M -5,-8 C -14,18 -12,30 6,30" fill="none" stroke="${c.skinD}" stroke-width="7" stroke-linecap="round"/>
     ${must}${mouth}
     ${o.extra||''}
@@ -116,8 +120,10 @@ function character(id,o,t){
 }
 
 /* ---------- ARKA PLANLAR ---------- */
-function bgRect(g1,g2){return `<defs><linearGradient id="bgg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${g1}"/><stop offset="1" stop-color="${g2}"/></linearGradient><filter id="blur"><feGaussianBlur stdDeviation="14"/></filter><filter id="blur2"><feGaussianBlur stdDeviation="30"/></filter></defs><rect width="${W}" height="${H}" fill="url(#bgg)"/>`}
+function bgRect(g1,g2){return `<defs><linearGradient id="bgg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${g1}"/><stop offset="1" stop-color="${g2}"/></linearGradient><filter id="blur"><feGaussianBlur stdDeviation="14"/></filter><filter id="blur2"><feGaussianBlur stdDeviation="30"/></filter><filter id="glow" x="-20%" y="-40%" width="140%" height="180%"><feDropShadow dx="0" dy="0" stdDeviation="9" flood-color="#ff3b4e" flood-opacity=".7"/></filter><radialGradient id="rg"><stop offset="0" stop-color="#7a0f1a" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs><rect width="${W}" height="${H}" fill="url(#bgg)"/>`}
 const BG={
+ dark:t=>bgRect('#1b0c12','#06060a')+`<circle cx="540" cy="900" r="650" fill="url(#rg)"/>`,
+ dark2:t=>bgRect('#101a2e','#05070d')+`<g filter="url(#blur2)"><rect x="80" y="240" width="300" height="420" fill="#1f3a6a" opacity=".5"/><rect x="700" y="300" width="260" height="360" fill="#1c5a52" opacity=".35"/></g>`,
  room:t=>bgRect('#cfa98a','#8c6a58')+`<g filter="url(#blur)"><rect x="110" y="260" width="360" height="460" rx="14" fill="#7fb4e0"/><rect x="110" y="260" width="360" height="460" fill="#ffd9a0" opacity=".35"/><rect x="288" y="260" width="8" height="460" fill="#fff"/><rect x="110" y="470" width="360" height="8" fill="#fff"/>
   <rect x="640" y="300" width="300" height="200" rx="8" fill="#5a4034"/><rect x="660" y="320" width="120" height="160" fill="#e6c07a"/><rect x="800" y="320" width="120" height="160" fill="#7aa7c2"/>
   <rect x="600" y="620" width="420" height="40" fill="#6e4b3a"/><rect x="640" y="540" width="60" height="80" fill="#c46b4b"/><rect x="720" y="520" width="50" height="100" fill="#4b7a5a"/></g>`,
@@ -157,6 +163,54 @@ const P={
  stamp:(t,p)=>{const k=ease(clamp((t-(p.t0||0))/.25));const s=lerp(2.4,1,k);return `<g transform="translate(${p.x},${p.y}) rotate(${p.r||-12}) scale(${s*(p.s||1)})" opacity="${k}"><rect x="-230" y="-70" width="460" height="140" rx="14" fill="none" stroke="${p.c||'#e5484d'}" stroke-width="12"/><text y="26" text-anchor="middle" font-family="Inter" font-weight="900" font-size="78" fill="${p.c||'#e5484d'}">${p.text}</text></g>`},
  tick:(t,p)=>{const k=ease(clamp((t-(p.t0||0))/.5));return `<g transform="translate(${p.x},${p.y}) scale(${p.s||1})" opacity="${k}"><rect x="-26" y="-26" width="52" height="52" rx="10" fill="#fff" stroke="#999" stroke-width="3"/><path d="M -14,0 L -4,12 L 16,-14" stroke="#2fb457" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="60" stroke-dashoffset="${60*(1-k)}"/></g>`},
 };
+/* ---- v2 objeleri ---- */
+function wrapLines(t,n){const out=[];t.split('\n').forEach(par=>{let cur='';par.split(' ').forEach(w=>{if((cur+' '+w).trim().length>n){out.push(cur.trim());cur=w}else cur+=' '+w});out.push(cur.trim())});return out}
+P.chat=(t,p)=>{const k=ease(clamp((t-(p.t0||0))/.45));const y0=p.y+(1-k)*260;
+  let s=`<g transform="translate(${p.x},${y0}) rotate(${p.r||0}) scale(${p.s||1})" opacity="${k}">
+  <rect x="-330" y="-560" width="660" height="1120" rx="74" fill="#0b0d12" stroke="#2a2f3a" stroke-width="6"/>
+  <text x="-250" y="-505" font-family="Inter" font-weight="700" font-size="24" fill="#e8e8e8">${p.time||'22:03'}</text>
+  <rect x="-300" y="-470" width="600" height="96" rx="0" fill="#151a21"/>
+  <text x="-290" y="-410" font-family="Inter" font-weight="700" font-size="40" fill="#8aa">‹</text>
+  <circle cx="-215" cy="-422" r="30" fill="${p.ac||'#3a4a5a'}"/><text x="-215" y="-410" text-anchor="middle" font-size="30">${p.icon||'👤'}</text>
+  <text x="-165" y="-430" font-family="Inter" font-weight="800" font-size="30" fill="#fff">${p.title||''}</text>
+  <text x="-165" y="-398" font-family="Inter" font-weight="500" font-size="20" fill="#8a97a3">${p.sub||''}</text>`;
+  let y=-330, i=0;
+  for(const m of (p.msgs||[])){
+    const at=(p.t0||0)+.5+(m.at!==undefined?m.at:i*1.1);
+    const mk=ease(clamp((t-at)/.25)); i++;
+    if(mk<=0)continue;
+    const ls=wrapLines(m.t,24), w=Math.min(520,Math.max(...ls.map(l=>l.length))*21+60), h=ls.length*34+54;
+    const x=m.f==='out'?300-w-6:-300+10;
+    s+=`<g opacity="${mk}" transform="translate(0,${(1-mk)*16})"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="22" fill="${m.f==='out'?'#005c4b':'#1f2a30'}"/>
+    ${m.who?`<text x="${x+22}" y="${y+32}" font-family="Inter" font-weight="800" font-size="20" fill="${m.wc||'#53bdeb'}">${m.who}</text>`:''}
+    ${ls.map((l,j)=>`<text x="${x+22}" y="${y+(m.who?62:42)+j*34}" font-family="Inter" font-weight="${m.b?800:500}" font-size="27" fill="${m.c||'#eef'}">${l}</text>`).join('')}
+    <text x="${x+w-18}" y="${y+h-14}" text-anchor="end" font-family="Inter" font-size="17" fill="#8a97a3">${m.time||''}</text></g>`;
+    y+=h+22;
+  }
+  s+=`<rect x="-290" y="480" width="580" height="56" rx="28" fill="#1c232b"/><text x="-250" y="516" font-family="Inter" font-size="24" fill="#6b7782">Mesaj</text></g>`;return s};
+P.doc=(t,p)=>{const k=ease(clamp((t-(p.t0||0))/.5));
+  let s=`<g transform="translate(${p.x+(1-k)*(p.dx||120)},${p.y}) rotate(${(p.r||-4)+(1-k)*6}) scale(${p.s||1})" opacity="${k}">
+  <rect x="-320" y="-${p.h||330}" width="640" height="${(p.h||330)*2}" rx="10" fill="#ecebe4"/><rect x="-320" y="-${p.h||330}" width="640" height="${(p.h||330)*2}" rx="10" fill="none" stroke="#c9c7bb" stroke-width="4"/>
+  <text x="0" y="${-(p.h||330)+80}" text-anchor="middle" font-family="Inter" font-weight="900" font-size="40" fill="#222">${p.title||''}</text>
+  <line x1="-270" y1="${-(p.h||330)+105}" x2="270" y2="${-(p.h||330)+105}" stroke="#bbb" stroke-width="3"/>`;
+  let y=-(p.h||330)+170;
+  for(const l of (p.lines||[])){const hk=ease(clamp((t-(p.t0||0)-(l.at||0))/.3));
+    if(l.hl)s+=`<rect x="-280" y="${y-42}" width="560" height="${(l.l2?100:70)}" rx="8" fill="#ffe9e9" opacity="${hk}" stroke="#e5484d" stroke-width="4"/>`;
+    s+=`<text x="-262" y="${y-8}" font-family="Inter" font-weight="700" font-size="20" fill="#777">${l.k||''}</text><text x="-262" y="${y+22}" font-family="Inter" font-weight="${l.hl?900:600}" font-size="32" fill="${l.hl?'#c62828':'#333'}">${l.t}</text>`;
+    y+=l.l2?120:92}
+  return s+'</g>'};
+P.info=(t,p)=>{const k=ease(clamp((t-(p.t0||0))/.35));
+  const c=p.c||'#ff3b4e';
+  return `<g transform="translate(${p.x},${p.y}) scale(${(p.s||1)*(.9+.1*k)})" opacity="${k}">
+  <rect x="-${p.w||400}" y="-${p.h||110}" width="${(p.w||400)*2}" height="${(p.h||110)*2}" rx="22" fill="#0c0d13" stroke="${c}" stroke-width="5" filter="url(#glow)"/>
+  <text x="${-(p.w||400)+34}" y="${-(p.h||110)+52}" font-family="Inter" font-weight="700" font-size="26" fill="#8f98a8" letter-spacing="4">${p.label||''}</text>
+  <text x="${-(p.w||400)+34}" y="${(p.h||110)-30}" font-family="Inter" font-weight="900" font-size="${p.size||84}" fill="${c}">${p.text||''}</text></g>`};
+P.pill=(t,p)=>{const k=ease(clamp((t-(p.t0||0))/.3));return `<g transform="translate(540,${p.y||270})" opacity="${k}">
+  <rect x="-${p.w||330}" y="-34" width="${(p.w||330)*2}" height="68" rx="34" fill="#0b0b10" stroke="${p.c||'#ffd400'}" stroke-width="3"/>
+  <text x="0" y="12" text-anchor="middle" font-family="Inter" font-weight="800" font-size="32" fill="#fff">${p.a||''} <tspan fill="${p.c||'#ffd400'}">${p.b||''}</tspan></text></g>`};
+P.endcard=(t,p)=>{const k=ease(clamp((t-(p.t0||0))/.8));return `<g opacity="${k}"><rect width="1080" height="1920" fill="#050306"/><circle cx="540" cy="900" r="520" fill="url(#rg)"/>
+  ${(p.lines||[]).map((l,i)=>`<text x="540" y="${820+i*100}" text-anchor="middle" font-family="Inter" font-weight="${l.c?900:600}" font-size="${l.c?92:64}" fill="${l.c||'#e8e8ee'}">${l.t}</text>`).join('')}</g>`};
+
 // ekran içerikleri
 const SCR={
  portfolio:t=>{const n=Math.min(6,Math.floor(t*3));let s=`<rect x="-318" y="-398" width="636" height="46" fill="#2f9e8f"/><text x="-296" y="-366" font-family="Inter" font-weight="800" font-size="24" fill="#fff">Ege · Portfolyo</text>`;
@@ -182,16 +236,19 @@ function drawScene(t){
     if(typeof q.content==='string'){const f=SCR[q.content];q.content=f}
     return (P[p.type]||(()=>''))(lt,q);
   });
-  const back=(sc.props||[]).map((p,i)=>p.front?'':props[i]).join('');
-  const front=(sc.props||[]).map((p,i)=>p.front?props[i]:'').join('');
+  const back=(sc.props||[]).map((p,i)=>(p.front||p.type==='pill')?'':props[i]).join('');
+  const front=(sc.props||[]).map((p,i)=>(p.front&&p.type!=='pill')?props[i]:'').join('');
+  const ui=(sc.props||[]).map((p,i)=>p.type==='pill'?props[i]:'').join('');
   const chars=(sc.chars||[]).map(c=>character(c.id,{...c,mouth:mouthOpen(c.id,t)},t)).join('');
-  out+=`<g transform="translate(${W/2+px},${H/2+py}) scale(${z}) translate(${-W/2},${-H/2})">${back}${chars}${front}</g>`;
+  out+=`<g transform="translate(${W/2+px},${H/2+py}) scale(${z}) translate(${-W/2},${-H/2})">${back}${chars}${front}</g>${ui}`;
   // geçiş: kısa karartma
   const fi=sc.fadeIn===undefined?0.25:sc.fadeIn, fo=sc.fadeOut===undefined?0.0:sc.fadeOut;
   let a=0; if(fi&&lt<fi)a=1-lt/fi; if(fo&&sc.end-t<fo)a=Math.max(a,1-(sc.end-t)/fo);
   if(a>0)out+=`<rect width="${W}" height="${H}" fill="#000" opacity="${a}"/>`;
   if(sc.transition==='blinds'){const rem=sc.end-t;if(rem<.45){const q=1-rem/.45;out+=Array.from({length:12},(_,i)=>`<rect x="0" y="${i*160}" width="${W}" height="${160*q}" fill="#1b1411"/>`).join('')}}
+  if(sc.mood)out+=`<rect width="${W}" height="${H}" fill="${sc.mood[0]}" opacity="${sc.mood[1]}"/>`;
   if(TL.vignette!==false)out+=`<defs><radialGradient id="vg" cx=".5" cy=".5" r=".75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient></defs><rect width="${W}" height="${H}" fill="url(#vg)"/>`;
+  if(TL.header&&!sc.noHeader)out+=`<g transform="translate(540,172)"><rect x="-${TL.header.w||330}" y="-20" width="90" height="40" rx="6" fill="#e5192d"/><text x="${-(TL.header.w||330)+45}" y="7" text-anchor="middle" font-family="Inter" font-weight="800" font-size="20" fill="#fff">${TL.header.badge}</text><text x="${-(TL.header.w||330)+105}" y="7" font-family="Inter" font-weight="600" font-size="22" fill="#fff">${TL.header.title}</text></g>`;
   return out;
 }
 
@@ -204,7 +261,7 @@ function drawCaption(t){
   const c=cs.find(c=>t>=c.start&&t<c.end);
   if(!c){el.innerHTML='';return}
   const idx=c.w.findIndex((w,i)=>t>=w.s&&t<w.e);
-  el.innerHTML='<span>'+c.w.map((w,i)=>i===idx||(w.hl&&TL.hlMode!=='word')?`<b>${w.t}</b>`:w.t).join(' ')+'</span>';
+  el.innerHTML='<span>'+c.w.map((w,i)=>(i===idx&&TL.hlMode==='word')?`<b>${w.t}</b>`:(w.hl?`<b style="color:${w.hl}">${w.t}</b>`:w.t)).join(' ')+'</span>';
 }
 
 window.render=t=>{

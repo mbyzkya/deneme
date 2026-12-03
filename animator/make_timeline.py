@@ -47,6 +47,9 @@ for i in range(1, n):
     sstart.append(nxt[0] if nxt else send[i - 1])
 # kelime zamanları: cümle içinde sesli süreye göre orantılı
 caps, allw = [], []
+SW = {}
+EMPH = {k.lower(): v for k, v in d.get('emphasis', {}).items()}
+def norm(w): return re.sub(r'[^\wçğıöşüÇĞİÖŞÜ]', '', w).lower()
 for i, s in enumerate(S):
     words = s.split()
     a, b = real2vt(sstart[i]), real2vt(send[i])
@@ -54,6 +57,7 @@ for i, s in enumerate(S):
     acc = 0; ws = []
     for w, l in zip(words, wl):
         ws.append({"t": w, "s": vt2real(a + (b - a) * acc / tw, True), "e": vt2real(a + (b - a) * (acc + l) / tw)}); acc += l
+    SW[i] = ws
     # 3 kelimelik parçalar, noktalama sonunda kır
     chunk = []
     for w in ws:
@@ -64,16 +68,20 @@ for i, s in enumerate(S):
 captions = []
 for k, c in enumerate(caps):
     st = c[0]["s"]; en = caps[k + 1][0]["s"] if k + 1 < len(caps) and caps[k + 1][0]["s"] - c[-1]["e"] < .6 else c[-1]["e"] + .25
-    captions.append({"start": st, "end": en, "w": [dict(w, hl=False) for w in c]})
+    captions.append({"start": st, "end": en, "w": [dict(w, hl=EMPH.get(norm(w["t"]), False)) for w in c]})
 # sahneler
 scenes = []
 for k, sc in enumerate(d["scenes"]):
-    st = 0 if k == 0 else (send[sc["from"] - 1] + sstart[sc["from"]]) / 2
+    if k == 0: st = 0
+    elif "word" in sc:
+        ww = next(w for w in SW[sc["from"]] if norm(w["t"]).startswith(sc["word"].lower()))
+        st = ww["s"] - .04
+    else: st = (send[sc["from"] - 1] + sstart[sc["from"]]) / 2
     scenes.append(dict(sc, start=st))
 for k, sc in enumerate(scenes):
     sc["end"] = scenes[k + 1]["start"] if k + 1 < len(scenes) else dur + .3
-    sc.pop("from"); sc.pop("to", None)
-tl = {"fps": FPS, "duration": dur + .3, "hlMode": "word", "scenes": scenes, "captions": captions, "env": {},
+    sc.pop("from"); sc.pop("to", None); sc.pop("word", None)
+tl = {"fps": FPS, "duration": dur + .3, "hlMode": "emph", "header": d.get("header"), "scenes": scenes, "captions": captions, "env": ({d["narrator"]: [{"start": 0, "v": [round(float(x), 3) for x in v]}]} if d.get("narrator") else {}),
       "audio": [{"file": d["audio"], "start": 0, "vol": 1}]}
 json.dump(tl, open(sys.argv[1].replace(".def", ""), "w"), ensure_ascii=False)
 for i, s in enumerate(S): print(f"S{i+1} {sstart[i]:5.2f}-{send[i]:5.2f}  {s[:50]}")

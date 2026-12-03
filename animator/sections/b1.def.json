@@ -1,5 +1,22 @@
 {
  "audio": "audio/b1.mp3",
+ "narrator": "anlatici",
+ "header": {
+  "badge": "BÖLÜM 1",
+  "title": "Bir Gencin İş Arama Mücadelesi",
+  "w": 270
+ },
+ "emphasis": {
+  "yıllarca": "#ff3b4e",
+  "mezun": "#ffd400",
+  "olmuştu": "#ffd400",
+  "böyle": "#ff3b4e",
+  "hayallerini": "#ffd400",
+  "isteği": "#ffd400",
+  "tecrübe": "#ff3b4e",
+  "kendini": "#ffd400",
+  "hazırdı": "#ffd400"
+ },
  "sentences": [
   "Yıllarca bunun için çalışmıştı.",
   "Dersler, sınavlar, projeler, uykusuz geceler...",
@@ -16,10 +33,274 @@
  "scenes": [
   {
    "from": 0,
-   "bg": "room",
+   "bg": "dark",
+   "cam": {
+    "z0": 1,
+    "z1": 1.05
+   },
+   "chars": [],
+   "props": [
+    {
+     "type": "info",
+     "x": 540,
+     "y": 820,
+     "w": 380,
+     "h": 120,
+     "label": "ÜNİVERSİTE",
+     "text": "4 YIL",
+     "c": "#ffd400",
+     "size": 100,
+     "t0": 0.3
+    }
+   ]
+  },
+  {
+   "from": 1,
+   "bg": "desk",
+   "mood": [
+    "#000",
+    0.25
+   ],
+   "cam": {
+    "z0": 1.04,
+    "z1": 1
+   },
+   "chars": [
+    {
+     "id": "ege",
+     "x": 540,
+     "y": 880,
+     "s": 1.9,
+     "emo": "tired",
+     "eyebags": true
+    }
+   ],
+   "props": [
+    {
+     "type": "pill",
+     "t0": 0.1,
+     "t1": 0.82,
+     "b": "DERSLER",
+     "front": true
+    },
+    {
+     "type": "pill",
+     "t0": 0.82,
+     "t1": 1.6,
+     "b": "SINAVLAR",
+     "front": true,
+     "c": "#ff3b4e"
+    },
+    {
+     "type": "pill",
+     "t0": 1.6,
+     "t1": 2.4,
+     "b": "PROJELER",
+     "front": true,
+     "c": "#3bceac"
+    }
+   ]
+  },
+  {
+   "from": 1,
+   "word": "uykusuz",
+   "bg": "dark2",
+   "mood": [
+    "#000",
+    0.2
+   ],
+   "cam": {
+    "z0": 1.15,
+    "z1": 1.25
+   },
+   "chars": [
+    {
+     "id": "ege",
+     "x": 540,
+     "y": 900,
+     "s": 1.9,
+     "emo": "tired",
+     "eyebags": true,
+     "look": -5
+    }
+   ],
+   "props": [
+    {
+     "type": "pill",
+     "t0": 0.05,
+     "t1": 9,
+     "b": "UYKUSUZ GECELER",
+     "front": true,
+     "c": "#a259ff"
+    }
+   ]
+  },
+  {
+   "from": 2,
+   "bg": "office",
+   "mood": [
+    "#10182a",
+    0.35
+   ],
    "cam": {
     "z0": 1,
     "z1": 1.07
+   },
+   "chars": [
+    {
+     "id": "anlatici",
+     "x": 540,
+     "y": 900,
+     "s": 1.9,
+     "emo": "hope"
+    }
+   ]
+  },
+  {
+   "from": 3,
+   "bg": "room",
+   "cam": {
+    "z0": 1.05,
+    "z1": 1
+   },
+   "chars": [
+    {
+     "id": "ege",
+     "x": 540,
+     "y": 780,
+     "s": 1.8,
+     "emo": "happy"
+    }
+   ],
+   "props": [
+    {
+     "type": "diploma",
+     "x": 800,
+     "y": 1300,
+     "s": 0.6,
+     "r": 8,
+     "t0": 0.4,
+     "front": true
+    },
+    {
+     "type": "stamp",
+     "x": 540,
+     "y": 1130,
+     "c": "#2fb457",
+     "text": "MEZUN!",
+     "t0": 0.7,
+     "s": 0.8,
+     "front": true
+    }
+   ]
+  },
+  {
+   "from": 4,
+   "bg": "outside",
+   "mood": [
+    "#10182a",
+    0.2
+   ],
+   "cam": {
+    "z0": 1,
+    "z1": 1.07
+   },
+   "chars": [
+    {
+     "id": "ege",
+     "x": 540,
+     "y": 900,
+     "s": 1.9,
+     "emo": "hope",
+     "lookY": -5
+    }
+   ]
+  },
+  {
+   "from": 4,
+   "word": "sevdiği",
+   "bg": "desk",
+   "cam": {
+    "z0": 1.06,
+    "z1": 1
+   },
+   "chars": [
+    {
+     "id": "ege",
+     "x": 540,
+     "y": 900,
+     "s": 1.9,
+     "emo": "happy",
+     "look": 6
+    }
+   ],
+   "props": [
+    {
+     "type": "pill",
+     "t0": 0.1,
+     "t1": 9,
+     "b": "SEVDİĞİ İŞ",
+     "front": true,
+     "c": "#3bceac"
+    }
+   ]
+  },
+  {
+   "from": 4,
+   "word": "hayallerini",
+   "bg": "morning",
+   "mood": [
+    "#301020",
+    0.2
+   ],
+   "cam": {
+    "z0": 1,
+    "z1": 1.1
+   },
+   "chars": [
+    {
+     "id": "ege",
+     "x": 540,
+     "y": 900,
+     "s": 1.9,
+     "emo": "hope",
+     "lookY": -6
+    }
+   ]
+  },
+  {
+   "from": 5,
+   "bg": "dark2",
+   "mood": [
+    "#000",
+    0.3
+   ],
+   "cam": {
+    "z0": 1.08,
+    "z1": 1
+   },
+   "chars": [
+    {
+     "id": "ege",
+     "x": 540,
+     "y": 900,
+     "s": 1.9,
+     "emo": "thinking",
+     "eyebags": true,
+     "look": -8
+    }
+   ]
+  },
+  {
+   "from": 6,
+   "bg": "room",
+   "mood": [
+    "#000",
+    0.1
+   ],
+   "cam": {
+    "z0": 1,
+    "z1": 1.05
    },
    "chars": [
     {
@@ -34,101 +315,42 @@
     {
      "type": "diploma",
      "x": 800,
-     "y": 1330,
+     "y": 1300,
      "s": 0.6,
      "r": 8,
-     "t0": 0.6,
+     "t0": 0.3,
      "front": true
     }
    ]
   },
   {
-   "from": 1,
-   "bg": "desk",
+   "from": 6,
+   "word": "bilgisayarında",
+   "bg": "dark2",
    "cam": {
-    "z0": 1.06,
-    "z1": 1
+    "z0": 1,
+    "z1": 1.04
    },
-   "chars": [
-    {
-     "id": "ege",
-     "x": 540,
-     "y": 820,
-     "s": 1.7,
-     "emo": "tired"
-    }
-   ],
+   "chars": [],
    "props": [
     {
-     "type": "card",
+     "type": "laptop",
      "x": 540,
-     "y": 1275,
-     "s": 0.8,
-     "t0": 0.15,
-     "t1": 0.82,
-     "title": "Ders",
-     "text": "DERSLER",
-     "c": "#3a5bd9",
-     "front": true
-    },
-    {
-     "type": "card",
-     "x": 540,
-     "y": 1275,
-     "s": 0.8,
-     "t0": 0.82,
-     "t1": 1.58,
-     "title": "Sınav",
-     "text": "SINAVLAR",
-     "c": "#e5484d",
-     "front": true
-    },
-    {
-     "type": "card",
-     "x": 540,
-     "y": 1275,
-     "s": 0.8,
-     "t0": 1.58,
-     "t1": 2.35,
-     "title": "Proje",
-     "text": "PROJELER",
-     "c": "#2f9e8f",
-     "front": true
-    },
-    {
-     "type": "card",
-     "x": 540,
-     "y": 1275,
-     "s": 0.8,
-     "t0": 2.35,
-     "t1": 9,
-     "title": "Uykusuz",
-     "text": "GECELER",
-     "c": "#9b5de5",
-     "front": true
+     "y": 880,
+     "s": 1.35,
+     "t0": 0.1,
+     "content": "portfolio"
     }
    ]
   },
   {
-   "from": 2,
-   "bg": "room",
-   "cam": {
-    "z0": 1.04,
-    "z1": 1
-   },
-   "chars": [
-    {
-     "id": "ege",
-     "x": 540,
-     "y": 900,
-     "s": 1.9,
-     "emo": "happy"
-    }
-   ]
-  },
-  {
-   "from": 3,
+   "from": 6,
+   "word": "geleceğe",
    "bg": "morning",
+   "mood": [
+    "#301020",
+    0.2
+   ],
    "cam": {
     "z0": 1,
     "z1": 1.08
@@ -139,93 +361,63 @@
      "x": 540,
      "y": 900,
      "s": 1.9,
-     "emo": "happy"
-    }
-   ],
-   "props": [
-    {
-     "type": "stamp",
-     "x": 540,
-     "y": 1300,
-     "c": "#2fb457",
-     "text": "MEZUN!",
-     "t0": 0.5,
-     "front": true
-    }
-   ]
-  },
-  {
-   "from": 4,
-   "bg": "outside",
-   "cam": {
-    "z0": 1,
-    "z1": 1.07,
-    "y1": -20
-   },
-   "chars": [
-    {
-     "id": "ege",
-     "x": 540,
-     "y": 900,
-     "s": 1.9,
      "emo": "hope",
-     "lookY": -5
-    }
-   ]
-  },
-  {
-   "from": 5,
-   "bg": "night",
-   "cam": {
-    "z0": 1.07,
-    "z1": 1
-   },
-   "chars": [
-    {
-     "id": "ege",
-     "x": 540,
-     "y": 900,
-     "s": 1.9,
-     "emo": "thinking",
-     "look": -8
-    }
-   ]
-  },
-  {
-   "from": 6,
-   "bg": "desk",
-   "cam": {
-    "z0": 1,
-    "z1": 1.05
-   },
-   "capY": 210,
-   "chars": [
-    {
-     "id": "ege",
-     "x": 540,
-     "y": 760,
-     "s": 1.5,
-     "emo": "happy"
-    }
-   ],
-   "props": [
-    {
-     "type": "laptop",
-     "x": 540,
-     "y": 1480,
-     "s": 0.9,
-     "t0": 0.2,
-     "content": "portfolio",
-     "front": true
+     "lookY": -6
     }
    ]
   },
   {
    "from": 7,
-   "bg": "morning",
+   "bg": "office",
+   "mood": [
+    "#10182a",
+    0.35
+   ],
    "cam": {
     "z0": 1.05,
     "z1": 1
+   },
+   "chars": [
+    {
+     "id": "anlatici",
+     "x": 540,
+     "y": 900,
+     "s": 1.9,
+     "emo": "neutral"
+    }
+   ]
+  },
+  {
+   "from": 7,
+   "word": "yerde",
+   "bg": "dark",
+   "chars": [],
+   "props": [
+    {
+     "type": "info",
+     "x": 540,
+     "y": 820,
+     "w": 380,
+     "h": 120,
+     "label": "TEK İSTEK",
+     "text": "İLK İŞ",
+     "c": "#ffd400",
+     "size": 100,
+     "t0": 0.2
+    }
+   ]
+  },
+  {
+   "from": 7,
+   "word": "kendini",
+   "bg": "morning",
+   "mood": [
+    "#301020",
+    0.15
+   ],
+   "cam": {
+    "z0": 1,
+    "z1": 1.08
    },
    "chars": [
     {
@@ -238,53 +430,71 @@
    ],
    "props": [
     {
-     "type": "text",
-     "x": 540,
-     "y": 1340,
-     "size": 96,
-     "c": "#ffd400",
-     "text": "KENDİNİ GÖSTER",
-     "t0": 1.5,
-     "front": true
+     "type": "pill",
+     "t0": 0.1,
+     "t1": 9,
+     "b": "KENDİNİ GÖSTERMEK",
+     "front": true,
+     "c": "#ffd400"
     }
    ]
   },
   {
    "from": 8,
-   "bg": "desk",
+   "bg": "dark2",
    "cam": {
-    "z0": 1,
-    "z1": 1.05
+    "z0": 1.03,
+    "z1": 1
    },
-   "capY": 210,
-   "chars": [
-    {
-     "id": "ege",
-     "x": 540,
-     "y": 760,
-     "s": 1.5,
-     "emo": "hope",
-     "look": 6
-    }
-   ],
+   "chars": [],
    "props": [
     {
      "type": "laptop",
      "x": 540,
-     "y": 1480,
-     "s": 0.9,
+     "y": 880,
+     "s": 1.35,
+     "t0": 0.05,
+     "content": "design"
+    }
+   ]
+  },
+  {
+   "from": 9,
+   "bg": "dark2",
+   "cam": {
+    "z0": 1,
+    "z1": 1.04
+   },
+   "chars": [],
+   "props": [
+    {
+     "type": "laptop",
+     "x": 540,
+     "y": 880,
+     "s": 1.35,
+     "t0": 0,
+     "content": "jobs"
+    },
+    {
+     "type": "pill",
      "t0": 0.1,
-     "content": "jobs",
-     "front": true
+     "t1": 9,
+     "b": "İŞ İLANLARI",
+     "front": true,
+     "c": "#3a5bd9"
     }
    ]
   },
   {
    "from": 10,
    "bg": "morning",
+   "mood": [
+    "#301020",
+    0.15
+   ],
    "cam": {
     "z0": 1,
-    "z1": 1.08
+    "z1": 1.09
    },
    "chars": [
     {
