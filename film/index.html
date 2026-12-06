@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Ya Saadet Partisi İktidar Olsaydı? – Animasyon</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  :root{--bg:#0d0f14}
+  html,body{margin:0;height:100%;background:#000;font-family:Georgia,'Times New Roman',serif;color:#fff;overflow:hidden}
+  #wrap{position:relative;width:100vw;height:100vh;display:flex;align-items:center;justify-content:center}
+  #stage{position:relative;width:min(100vw,177.78vh);height:min(56.25vw,100vh);background:var(--bg);overflow:hidden;transition:background 1.5s}
+  .scene{position:absolute;inset:0;opacity:0;transition:opacity .9s}
+  .scene.on{opacity:1}
+  .scene svg{width:100%;height:100%;display:block}
+  #cap{position:absolute;left:6%;right:6%;bottom:5%;text-align:center;font-size:clamp(14px,2.5vw,34px);line-height:1.35;text-shadow:0 2px 8px #000,0 0 3px #000;z-index:5;min-height:2.7em}
+  #bar{position:absolute;left:0;bottom:0;height:4px;background:#e0a526;width:0;z-index:6}
+  #start{position:absolute;inset:0;z-index:10;background:#0d0f14;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;cursor:pointer;text-align:center;padding:0 8%}
+  #start h1{font-size:clamp(22px,4.5vw,56px);margin:0;letter-spacing:.02em}
+  #start button{font:inherit;font-size:clamp(14px,2vw,24px);padding:.7em 1.6em;border-radius:999px;border:2px solid #e0a526;background:transparent;color:#e0a526;cursor:pointer}
+  #logo{position:absolute;z-index:4;left:50%;transform:translateX(-50%);display:none;width:20%;aspect-ratio:1.6;border:2px dashed rgba(255,255,255,.55);border-radius:12px;align-items:center;justify-content:center;font-size:clamp(10px,1.4vw,18px);color:rgba(255,255,255,.8);background:rgba(0,0,0,.25);overflow:hidden}
+  #logo img{max-width:100%;max-height:100%;display:none}
+  #logo.show{display:flex}
+  /* anim helpers */
+  .on .bob{animation:bob 2.4s ease-in-out infinite}
+  .on .shake{animation:shake .4s linear infinite}
+  .on .float{animation:float 3s ease-in-out infinite}
+  .on .spin{animation:spin 8s linear infinite;transform-box:fill-box;transform-origin:center}
+  .on .slide{animation:slide 1.2s ease-out both}
+  .on .rise{animation:rise 6s ease-out both}
+  .on .swing{animation:swing 3s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 0}
+  .on .smoke{animation:smoke 4s ease-out infinite}
+  .on .pop{animation:pop .8s cubic-bezier(.2,1.6,.4,1) both}
+  .on .sway{animation:sway 2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+  .on .zoom{animation:zoom 14s ease-out both;transform-origin:center}
+  @keyframes bob{50%{transform:translateY(-8px)}}
+  @keyframes shake{25%{transform:translateX(-3px) rotate(-3deg)}75%{transform:translateX(3px) rotate(3deg)}}
+  @keyframes float{50%{transform:translateY(-14px)}}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes slide{from{transform:translateX(120px);opacity:0}to{transform:none;opacity:1}}
+  @keyframes rise{from{transform:translateY(260px)}to{transform:none}}
+  @keyframes swing{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+  @keyframes smoke{from{transform:translateY(0) scale(.6);opacity:.9}to{transform:translateY(-120px) scale(1.6);opacity:0}}
+  @keyframes pop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+  @keyframes sway{50%{transform:rotate(5deg)}}
+  @keyframes zoom{from{transform:scale(1.15)}to{transform:scale(1)}}
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage">
+  <div id="s1" class="scene"></div><div id="s2" class="scene"></div><div id="s3" class="scene"></div>
+  <div id="s4" class="scene"></div><div id="s5" class="scene"></div><div id="s6" class="scene"></div><div id="s7" class="scene"></div>
+  <div id="logo"><span>PARTİ LOGOSU<br>(film/logo.png)</span><img id="logoimg" alt="Logo" src="logo.png" onload="this.style.display='block';this.previousElementSibling.style.display='none'" onerror="this.remove()"></div>
+  <div id="cap"></div><div id="bar"></div>
+  <div id="start"><h1>Ya Saadet Partisi İktidar Olsaydı?</h1><button id="go">▶ Filmi Başlat</button><small style="opacity:.6">Ses açık olsun · tam ekran önerilir</small></div>
+</div></div>
+<audio id="au" src="anlatim.mp3" preload="auto"></audio>
+
+<script>
+// ---------- küçük çizim yardımcıları ----------
+const P=(x,y,o={})=>{ // insan figürü
+  const {c='#4a6fa5',s=1,skin='#f0c8a0',hair='#2b2118',cls='',f=1}=o;
+  return `<g transform="translate(${x} ${y}) scale(${s*f} ${s})" class="${cls}">
+   <rect x="-26" y="-10" width="52" height="86" rx="20" fill="${c}"/>
+   <rect x="-18" y="74" width="14" height="52" rx="6" fill="#2a2f3a"/><rect x="4" y="74" width="14" height="52" rx="6" fill="#2a2f3a"/>
+   <circle cx="0" cy="-34" r="24" fill="${skin}"/>
+   <path d="M-24 -38 Q0 -72 24 -38 Q10 -52 -24 -38Z" fill="${hair}"/>
+   <circle cx="-8" cy="-32" r="2.6" fill="#222"/><circle cx="8" cy="-32" r="2.6" fill="#222"/>
+   <path d="M-8 -20 Q0 -14 8 -20" stroke="#8a4b3a" stroke-width="2.4" fill="none"/></g>`;
+};
+const star=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+const rect=(x,y,w,h,c,r=0,e='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}" ${e}/>`;
+const T=(x,y,t,s=28,c='#fff',a='middle')=>`<text x="${x}" y="${y}" font-size="${s}" fill="${c}" text-anchor="${a}" font-family="Georgia,serif">${t}</text>`;
+const svg=(inner)=>`<svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice">${inner}</svg>`;
+// Türkiye (sadeleştirilmiş)
+const TR=(fill,x=0,y=0,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M0 120 L40 95 L90 100 L130 70 L190 78 L240 55 L300 62 L350 40 L420 52 L470 70 L520 60 L560 80 L600 78 L620 110 L590 150 L540 160 L500 200 L430 190 L380 215 L320 195 L270 210 L210 190 L150 200 L100 170 L40 165Z" fill="${fill}" stroke="rgba(255,255,255,.4)" stroke-width="3"/></g>`;
+
+// ---------- sahneler ----------
+const scenes={
+s1:()=>svg(`
+  <defs><linearGradient id="w1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7f93ad"/><stop offset="1" stop-color="#4b5a70"/></linearGradient></defs>
+  ${rect(0,0,1280,720,'#39465a')}${rect(0,520,1280,200,'#2a3342')}
+  <g class="zoom">
+  ${rect(90,90,300,330,'url(#w1)',8)}${rect(238,90,4,330,'#2a3342')}${rect(90,252,300,4,'#2a3342')}
+  ${rect(88,88,304,8,'#222b38')}
+  <g class="shake" style="transform-box:fill-box;transform-origin:center">${rect(470,330,90,70,'#c04b3c',12)}${star(515,365,24,'#f3e6c8')}${rect(512,348,4,16,'#222')}${rect(512,362,14,4,'#222')}${T(515,325,'⏰',34)}</g>
+  ${rect(430,430,520,22,'#6b4a35',4)}${rect(450,452,16,100,'#5a3d2b')}${rect(914,452,16,100,'#5a3d2b')}
+  ${rect(560,408,110,24,'#e8e2d0',2,'transform="rotate(-6 560 420)"')}${rect(650,402,90,28,'#f1e9d0',2,'transform="rotate(5 650 420)"')}${rect(750,410,100,22,'#e8e2d0',2,'transform="rotate(-3 750 420)"')}
+  ${T(610,424,'FATURA',12,'#a33','middle')}${T(700,420,'FATURA',12,'#a33','middle')}
+  ${rect(860,415,56,16,'#5b3b2a',4)}
+  ${P(640,320,{c:'#7d8a99',cls:'bob'})}${P(900,300,{c:'#a05d6e',f:-1,cls:'bob',hair:'#4a2d1e'})}
+  </g>
+  ${rect(0,0,1280,720,'rgba(15,25,45,.28)')}`),
+
+s2:()=>svg(`
+  ${rect(0,0,1280,720,'#2c3646')}${rect(0,560,1280,160,'#212a38')}
+  <g class="slide" style="animation-delay:0s">${rect(60,140,270,400,'#394456',18)}${rect(90,190,210,70,'#cfd6e0',6)}${T(195,238,'₺ 89,90',32,'#7a1f1f')}${rect(90,285,210,70,'#cfd6e0',6)}${T(195,333,'₺ 142,50',32,'#7a1f1f')}${rect(90,380,210,70,'#cfd6e0',6)}${T(195,428,'₺ 215,00',32,'#7a1f1f')}${T(195,500,'Market',26,'#dfe6ef')}</g>
+  <g class="slide" style="animation-delay:.9s">${rect(350,140,270,400,'#394456',18)}${P(485,330,{c:'#8a7a6a',s:1.1,hair:'#d9d9d9',cls:'bob'})}${T(485,500,'Emekli',26,'#dfe6ef')}</g>
+  <g class="slide" style="animation-delay:1.8s">${rect(640,140,270,400,'#394456',18)}${P(775,330,{c:'#a05d6e',s:1.1,hair:'#4a2d1e',cls:'bob'})}${rect(740,400,70,50,'#9aa7b8',6)}${T(775,500,'Anne',26,'#dfe6ef')}</g>
+  <g class="slide" style="animation-delay:2.7s">${rect(930,140,290,400,'#394456',18)}${P(1075,330,{c:'#5d7c5d',s:1.1,cls:'bob'})}${rect(1030,400,90,60,'#e8e2d0',4)}${T(1075,500,'İş arayan gençler',24,'#dfe6ef')}</g>
+`),
+
+s3:()=>svg(`
+  <defs><radialGradient id="sun"><stop offset="0" stop-color="#fff3b0"/><stop offset=".5" stop-color="#ffc247"/><stop offset="1" stop-color="rgba(255,150,40,0)"/></radialGradient>
+  <linearGradient id="sky3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2a4a"/><stop offset=".6" stop-color="#e58a3a"/><stop offset="1" stop-color="#f6c26a"/></linearGradient></defs>
+  ${rect(0,0,1280,720,'url(#sky3)')}
+  <g class="rise"><circle cx="640" cy="470" r="260" fill="url(#sun)"/><circle cx="640" cy="470" r="90" fill="#fff0b0"/></g>
+  ${rect(0,560,1280,160,'#2e5a46')}
+  <g class="pop" style="animation-delay:1.5s;transform-box:fill-box;transform-origin:center">${TR('#3f8f6b',330,370,1.0)}</g>
+  ${T(640,95,'Başka bir Türkiye mümkün',54,'#fff')}`),
+
+s4:()=>svg(`
+  ${rect(0,0,1280,720,'#8fd0e8')}${rect(0,500,1280,220,'#5fa347')}
+  ${rect(0,590,1280,130,'#d9b648')}
+  <g class="sway">${[40,90,140,190,240,290,340,390].map(x=>`<path d="M${x} 640 L${x} 560" stroke="#b58a1d" stroke-width="5"/><ellipse cx="${x}" cy="555" rx="7" ry="18" fill="#e8c34a"/>`).join('')}</g>
+  ${rect(520,300,440,230,'#7d8794',4)}${rect(520,280,440,24,'#566070')}
+  ${rect(560,200,46,100,'#68717e')}${rect(660,230,40,70,'#68717e')}
+  <g class="smoke">${star(583,190,22,'#e9eef2')}</g><g class="smoke" style="animation-delay:2s">${star(583,190,22,'#e9eef2')}</g>
+  ${[0,1,2,3].map(i=>rect(550+i*100,380,70,60,'#b6dff0',4)).join('')}${rect(710,450,80,80,'#4a5361',4)}
+  <g class="spin">${star(1090,200,50,'#6b7482')}${rect(1080,140,20,120,'#6b7482')}${rect(1030,190,120,20,'#6b7482')}</g>
+  ${P(430,420,{c:'#d9822b',cls:'bob',hair:'#2b2118'})}${P(1040,440,{c:'#2d6cab',f:-1,cls:'bob'})}
+  ${rect(1130,470,100,60,'#3c4655',6)}${rect(1100,530,160,10,'#2a313d',3)}
+  ${P(220,430,{c:'#6a8f3a',cls:'bob',hair:'#555'})}
+  ${T(640,90,'Önce üretim · Önce emek',50,'#fff')}`),
+
+s5:()=>svg(`
+  ${rect(0,0,1280,720,'#2a3548')}${rect(0,560,1280,160,'#1f2736')}
+  ${[160,300,980,1120].map(x=>rect(x,140,70,420,'#d7cdb4',4)+rect(x-12,128,94,18,'#efe6cc',3)+rect(x-12,560,94,18,'#efe6cc',3)).join('')}
+  ${rect(630,180,20,360,'#c9a24a')}${rect(560,540,160,26,'#c9a24a',4)}
+  <g class="swing">${rect(420,196,440,12,'#e0a526',6)}
+  <path d="M440 208 L400 330 H480Z" fill="none" stroke="#e0a526" stroke-width="4"/><path d="M840 208 L800 330 H880Z" fill="none" stroke="#e0a526" stroke-width="4"/>
+  <ellipse cx="440" cy="335" rx="58" ry="14" fill="#e0a526"/><ellipse cx="840" cy="335" rx="58" ry="14" fill="#e0a526"/></g>
+  ${P(520,430,{c:'#4a6fa5',cls:'bob'})}${P(760,430,{c:'#a05d6e',cls:'bob',hair:'#4a2d1e'})}${P(640,430,{c:'#3b3f4a',s:1.1,cls:'bob'})}
+  ${T(640,100,'Adalet · Liyakat · Hukuk',50,'#fff')}`),
+
+s6:()=>svg(`
+  <defs><linearGradient id="sky6" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd6f2"/><stop offset="1" stop-color="#f6e7b0"/></linearGradient></defs>
+  ${rect(0,0,1280,720,'url(#sky6)')}${rect(0,520,1280,200,'#6bb25a')}
+  ${star(1120,110,60,'#ffd34a')}
+  ${rect(60,230,380,240,'#d9805f',6)}${rect(40,200,420,40,'#a85a3f')}${rect(120,300,60,60,'#b6e3f0',4)}${rect(240,300,60,60,'#b6e3f0',4)}${rect(340,360,60,110,'#6b4a35',4)}
+  ${P(150,520,{c:'#e0a526',s:.62,cls:'bob'})}${P(220,520,{c:'#5d7c9d',s:.62,cls:'bob'})}${P(290,520,{c:'#c25d7a',s:.62,cls:'bob'})}
+  <g transform="translate(560 270)">${rect(0,0,12,260,'#6b4a35')}${rect(240,0,12,260,'#6b4a35')}${rect(0,0,252,12,'#6b4a35')}
+  <g class="swing"><path d="M70 12 V170 M130 12 V170" stroke="#444" stroke-width="3"/>${rect(60,170,80,12,'#d9805f',4)}${P(100,150,{c:'#4a8f6f',s:.5})}</g></g>
+  ${rect(850,470,300,24,'#6b4a35',4)}${rect(870,494,16,70,'#5a3d2b')}${rect(1110,494,16,70,'#5a3d2b')}
+  ${P(900,390,{c:'#8a7a6a',hair:'#d9d9d9',cls:'bob'})}${P(1000,400,{c:'#a05d6e',hair:'#4a2d1e',s:.9,cls:'bob'})}${P(1090,430,{c:'#5d7c9d',s:.65,cls:'bob'})}
+  ${T(640,90,'Huzurlu bir yarın',54,'#3c2f20')}`),
+
+s7:()=>svg(`
+  <defs><linearGradient id="sky7" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17305a"/><stop offset=".55" stop-color="#e58a3a"/><stop offset="1" stop-color="#ffd27a"/></linearGradient></defs>
+  ${rect(0,0,1280,720,'url(#sky7)')}
+  ${TR('rgba(63,143,107,.85)',330,260,.9)}
+  ${rect(0,560,1280,160,'#264e3d')}
+  ${[120,230,340,450,560,670,780,890,1000,1110].map((x,i)=>P(x,470,{c:['#d9822b','#2d6cab','#a05d6e','#6a8f3a','#7d8a99','#e0a526','#5d7c9d','#c25d7a','#4a8f6f','#8a6a9d'][i],s:.8+(i%3)*.06,cls:'bob',hair:i%4==0?'#d9d9d9':'#2b2118',f:i%2?-1:1})).join('')}
+  ${T(640,110,'YA SAADET PARTİSİ İKTİDAR OLSAYDI?',46,'#fff')}
+`)
+};
+
+// ---------- zaman çizelgesi (orijinal 180 sn senaryoya oran) ----------
+const ORIG=[0,25,55,75,105,130,160,180];
+const BG=['#2a3342','#2c3646','#1b2a4a','#8fd0e8','#2a3548','#8fd6f2','#17305a'];
+const CAPS=[
+ ['Her sabah aynı telaşla uyanıyoruz. İşe yetişmek, faturaları ödemek, ay sonunu getirmek…','Peki ya başka türlü olsaydı?'],
+ ['“Çalışıyoruz, üretiyoruz ama neden hâlâ geçinemiyoruz?”','Bir ülkede emekli torununa harçlık veremiyorsa, gençler hayal kurmaktan vazgeçiyorsa, esnaf siftah yapamıyorsa burada bir şeyler değişmelidir.'],
+ ['Ya Türkiye’de önce insan, önce adalet, önce ahlak ve maneviyat anlayışı hâkim olsaydı?','Ya Saadet Partisi iktidar olsaydı?'],
+ ['Üretimi önceleyen, sanayicisini destekleyen, çiftçisini koruyan bir ekonomi…','Kaynakların faize değil, üretime ve yatırıma yönlendirildiği bir anlayış…'],
+ ['Adaletin makamdan, mevkiden ve kimlikten bağımsız olduğu…','Liyakatın esas alındığı, hukukun üstün tutulduğu bir devlet düzeni…'],
+ ['Çocukların güvenle büyüdüğü, gençlerin geleceğe yön verdiği…','Emeklinin insanca yaşadığı, ailenin huzurla yarınlara baktığı bir Türkiye…'],
+ ['Bunlar bir hayal değil, doğru bir yönetim anlayışıyla hedeflenebilecek bir Türkiye’nin tasviridir.','Mesele, nasıl yönetildiğidir.','Önce Ahlak ve Maneviyat. Önce Adalet. Önce Saadet.']
+];
+const $=id=>document.getElementById(id), au=$('au'), stage=$('stage'), cap=$('cap');
+for(const k in scenes) $(k).innerHTML=scenes[k]();
+let total=180, cur=-1, running=false, t0=0, lastCap=-1;
+const q=new URLSearchParams(location.search);
+au.addEventListener('loadedmetadata',()=>{ if(isFinite(au.duration)&&au.duration>5) total=au.duration; });
+function bounds(){return ORIG.map(v=>v/180*total)}
+function show(i,t){
+  if(i!==cur){
+    document.querySelectorAll('.scene').forEach((s,j)=>s.classList.toggle('on',j===i));
+    stage.style.background=BG[i]; cur=i; lastCap=-1;
+    const l=$('logo'); l.className=(i===2||i===6)?'show':''; l.style.top=i===2?'20%':'19%';
+  }
+  const b=bounds(), p=(t-b[i])/(b[i+1]-b[i]), lines=CAPS[i];
+  const li=Math.min(lines.length-1,Math.floor(p*lines.length));
+  if(li!==lastCap){cap.textContent=lines[li];lastCap=li}
+}
+function tick(){
+  if(!running) return;
+  const t=au.src&&!au.paused?au.currentTime:(performance.now()-t0)/1000;
+  const b=bounds(); let i=0; while(i<6&&t>=b[i+1]) i++;
+  show(i,t); $('bar').style.width=Math.min(100,t/total*100)+'%';
+  if(t>=total){running=false;return}
+  requestAnimationFrame(tick);
+}
+function start(){
+  $('start').style.display='none'; running=true; t0=performance.now();
+  if(q.get('mute')==null){ au.currentTime=0; au.play().catch(()=>{}); }
+  requestAnimationFrame(tick);
+}
+$('start').addEventListener('click',start);
+if(q.get('auto')!=null){ if(q.get('total')) total=+q.get('total'); setTimeout(start,300); }
+</script>
+</body>
+</html>
