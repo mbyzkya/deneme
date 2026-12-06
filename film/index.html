@@ -59,13 +59,13 @@
 // ---------- küçük çizim yardımcıları ----------
 const P=(x,y,o={})=>{ // insan figürü
   const {c='#4a6fa5',s=1,skin='#f0c8a0',hair='#2b2118',cls='',f=1}=o;
-  return `<g transform="translate(${x} ${y}) scale(${s*f} ${s})" class="${cls}">
+  return `<g transform="translate(${x} ${y})"><g class="${cls}"><g transform="scale(${s*f} ${s})">
    <rect x="-26" y="-10" width="52" height="86" rx="20" fill="${c}"/>
    <rect x="-18" y="74" width="14" height="52" rx="6" fill="#2a2f3a"/><rect x="4" y="74" width="14" height="52" rx="6" fill="#2a2f3a"/>
    <circle cx="0" cy="-34" r="24" fill="${skin}"/>
    <path d="M-24 -38 Q0 -72 24 -38 Q10 -52 -24 -38Z" fill="${hair}"/>
    <circle cx="-8" cy="-32" r="2.6" fill="#222"/><circle cx="8" cy="-32" r="2.6" fill="#222"/>
-   <path d="M-8 -20 Q0 -14 8 -20" stroke="#8a4b3a" stroke-width="2.4" fill="none"/></g>`;
+   <path d="M-8 -20 Q0 -14 8 -20" stroke="#8a4b3a" stroke-width="2.4" fill="none"/></g></g></g>`;
 };
 const star=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
 const rect=(x,y,w,h,c,r=0,e='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}" ${e}/>`;
